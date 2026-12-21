@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="qq" data-theme="graphite">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Esabat — @esabattbot</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    /* ===========================
+       4 ORIGINAL ESABAT THEMES
+       =========================== */
+    :root,
+    html[data-theme="graphite"] {
+      --bg: #0B0C10;
+      --bg-elevated: #14161D;
+      --surface: #1C1F2A;
+      --surface-hover: #252938;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F8FAFC;
+      --text-muted: #949CB0;
+      --hero-bg: linear-gradient(135deg, #1B1D26 0%, #14161D 60%, #241D14 100%);
+      --hero-border: rgba(245, 185, 66, 0.24);
+      --hero-text: #F8FAFC;
+      --hero-muted: rgba(248, 250, 252, 0.68);
+      --accent: #F5B942;
+      --accent-strong: #D99B26;
+      --accent-soft: rgba(245, 185, 66, 0.16);
+      --accent-text: #0B0C10;
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --dock-bg: rgba(18, 20, 27, 0.88);
+      --dock-border: rgba(255, 255, 255, 0.11);
+      --dock-divider: rgba(255, 255, 255, 0.08);
+      --pill-active-bg: linear-gradient(135deg, rgba(245, 185, 66, 0.32), rgba(217, 119, 6, 0.18));
+      --pill-active-border: rgba(245, 185, 66, 0.55);
+      --pill-active-text: #FBD37A;
+      --acc-cash: linear-gradient(135deg, #272219 0%, #3A2F1B 100%);
+      --acc-cash-border: rgba(245, 185, 66, 0.35);
+      --acc-card: linear-gradient(135deg, #171D26 0%, #1F2836 100%);
+      --acc-card-border: rgba(255, 255, 255, 0.12);
+      --acc-text: #F8FAFC;
+      --acc-muted: rgba(248, 250, 252, 0.68);
+      --chart-grid: rgba(255, 255, 255, 0.07);
+      --chart-label: #949CB0;
+    }
+
+    html[data-theme="emerald"] {
+      --bg: #080E0C;
+      --bg-elevated: #101A16;
+      --surface: #172520;
+      --surface-hover: #20322B;
+      --border: rgba(16, 185, 129, 0.14);
+      --text: #F2FBF7;
+      --text-muted: #86A598;
+      --hero-bg: linear-gradient(135deg, #059669 0%, #0D9488 65%, #047857 100%);
+      --hero-border: rgba(52, 211, 153, 0.35);
+      --hero-text: #FFFFFF;
+      --hero-muted: rgba(255, 255, 255, 0.82);
+      --accent: #10B981;
+      --accent-strong: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-text: #062118;
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.18);
+      --amber: #F5B942;
+      --amber-soft: rgba(245, 185, 66, 0.16);
+      --blue: #38BDF8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --dock-bg: rgba(12, 22, 18, 0.90);
+      --dock-border: rgba(16, 185, 129, 0.22);
+      --dock-divider: rgba(255, 255, 255, 0.08);
+      --pill-active-bg: linear-gradient(135deg, rgba(245, 185, 66, 0.30), rgba(16, 185, 129, 0.18));
+      --pill-active-border: rgba(245, 185, 66, 0.55);
+      --pill-active-text: #FCD34D;
+      --acc-cash: linear-gradient(135deg, #10241D 0%, #153328 100%);
+      --acc-cash-border: rgba(16, 185, 129, 0.32);
+      --acc-card: linear-gradient(135deg, #131F1B 0%, #1C2B26 100%);
+      --acc-card-border: rgba(255, 255, 255, 0.12);
+      --acc-text: #F2FBF7;
+      --acc-muted: rgba(242, 251, 247, 0.68);
+      --chart-grid: rgba(255, 255, 255, 0.07);
+      --chart-label: #86A598;
+    }
+
+    html[data-theme="obsidian"] {
+      --bg: #070709;
+      --bg-elevated: #F8FAFC;
+      --surface: #18181D;
+      --surface-hover: #25252D;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #F8FAFC;
+      --text-muted: #9CA3AF;
+      --hero-bg: linear-gradient(135deg, #FFFFFF 0%, #EEF2F7 100%);
+      --hero-border: rgba(255, 255, 255, 0.6);
+      --hero-text: #0B0D12;
+      --hero-muted: rgba(11, 13, 18, 0.62);
+      --accent: #E11D48;
+      --accent-strong: #BE123C;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --accent-text: #FFFFFF;
+      --red: #E11D48;
+      --red-soft: rgba(225, 29, 72, 0.14);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --dock-bg: rgba(18, 18, 22, 0.92);
+      --dock-border: rgba(255, 255, 255, 0.14);
+      --dock-divider: rgba(255, 255, 255, 0.09);
+      --pill-active-bg: linear-gradient(135deg, rgba(225, 29, 72, 0.34), rgba(190, 18, 60, 0.22));
+      --pill-active-border: rgba(244, 63, 94, 0.60);
+      --pill-active-text: #FDA4AF;
+      --acc-cash: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+      --acc-cash-border: rgba(255, 255, 255, 0.6);
+      --acc-card: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+      --acc-card-border: rgba(255, 255, 255, 0.6);
+      --acc-text: #0B0D12;
+      --acc-muted: rgba(11, 13, 18, 0.60);
+      --chart-grid: rgba(15, 23, 42, 0.10);
+      --chart-label: #475569;
+    }
+
+    html[data-theme="obsidian"] .card,
+    html[data-theme="obsidian"] .keypad-btn {
+      color: #0F172A;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="obsidian"] .card .muted-in-card {
+      color: #64748B !important;
+    }
+
+    html[data-theme="obsidian"] .surface-in-card {
+      background-color: #EEF2F7 !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+    }
+
+    html[data-theme="obsidian"] #modalBox {
+      color: #0F172A;
+    }
+
+    html[data-theme="obsidian"] #modalBox .modal-input {
+      background-color: #EEF2F7 !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F3F5F9;
+      --bg-elevated: #FFFFFF;
+      --surface: #EAEFF6;
+      --surface-hover: #DDE4EE;
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --hero-bg: linear-gradient(135deg, #161822 0%, #232736 100%);
+      --hero-border: rgba(245, 185, 66, 0.35);
+      --hero-text: #FFFFFF;
+      --hero-muted: rgba(255, 255, 255, 0.78);
+      --accent: #D97706;
+      --accent-strong: #B45309;
+      --accent-soft: rgba(245, 185, 66, 0.20);
+      --accent-text: #FFFFFF;
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --blue: #2563EB;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.90);
+      --dock-border: rgba(15, 23, 42, 0.11);
+      --dock-divider: rgba(15, 23, 42, 0.08);
+      --pill-active-bg: linear-gradient(135deg, rgba(245, 185, 66, 0.34), rgba(217, 119, 6, 0.18));
+      --pill-active-border: rgba(217, 119, 6, 0.45);
+      --pill-active-text: #92400E;
+      --acc-cash: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      --acc-cash-border: rgba(217, 119, 6, 0.28);
+      --acc-card: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+      --acc-card-border: rgba(15, 23, 42, 0.12);
+      --acc-text: #0F172A;
+      --acc-muted: #475569;
+      --chart-grid: rgba(15, 23, 42, 0.08);
+      --chart-label: #64748B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg);
+      position: relative;
+      padding-bottom: 104px;
+    }
+
+    .card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      color: var(--hero-text);
+      border-radius: 24px;
+    }
+
+    .acc-cash-card {
+      background: var(--acc-cash);
+      border: 1px solid var(--acc-cash-border);
+      color: var(--acc-text);
+      border-radius: 20px;
+    }
+
+    .acc-card-card {
+      background: var(--acc-card);
+      border: 1px solid var(--acc-card-border);
+      color: var(--acc-text);
+      border-radius: 20px;
+    }
+
+    .surface-btn {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .surface-btn:active {
+      transform: scale(0.96);
+      background-color: var(--surface-hover);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ===========================
+       FLOATING GLASS DOCK + PROFILE
+       =========================== */
+    .dock-wrap {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 456px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glass-dock {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 4px;
+      border-radius: 9999px;
+      background: var(--dock-bg);
+      border: 1px solid var(--dock-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .dock-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 4px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .dock-btn:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 22%;
+      height: 56%;
+      width: 1px;
+      background: var(--dock-divider);
+      transition: opacity 0.2s;
+    }
+
+    .dock-btn.active {
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-border);
+      color: var(--pill-active-text);
+      box-shadow: 0 0 18px rgba(245, 185, 66, 0.16);
+    }
+
+    .dock-btn.active::after {
+      opacity: 0;
+    }
+
+    .profile-fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      padding: 2px;
+      background: var(--dock-bg);
+      border: 1.5px solid var(--dock-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    .profile-fab.active {
+      border-color: var(--pill-active-border);
+      box-shadow: 0 0 20px rgba(245, 185, 66, 0.35);
+    }
+
+    .keypad-btn {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 600;
+      border-radius: 16px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease;
+    }
+    .keypad-btn:active {
+      transform: scale(0.95);
+    }
+
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
+    }
+
+    /* ===========================
+       ANIMATED SPLASH SCREEN
+       =========================== */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 42%, #200D10 0%, #09090D 58%, #040406 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+      border: 1.5px solid rgba(252, 165, 165, 0.45);
+      box-shadow: 0 0 42px rgba(239, 68, 68, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 40px;
+      font-weight: 900;
+      animation: logoPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-title {
+      margin-top: 20px;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: #EF4444;
+      text-shadow: 0 0 28px rgba(239, 68, 68, 0.65);
+      display: flex;
+      gap: 2px;
+    }
+
+    .splash-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+      animation: letterReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .splash-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .splash-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #EF4444;
+      display: block;
+      animation: dotPulse 1.1s ease-in-out infinite;
+    }
+    .splash-dots i:nth-child(2) { animation-delay: 0.16s; background: #F5B942; }
+    .splash-dots i:nth-child(3) { animation-delay: 0.32s; }
+    .splash-dots i:nth-child(4) { animation-delay: 0.48s; background: #F5B942; }
+
+    .splash-particle {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes logoPop {
+      0% { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes letterReveal {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(20px) scale(0.6); }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(-90px) scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Splash Screen -->
+  <div id="splashScreen" role="button" aria-label="Skip intro">
+    <div id="splashParticles"></div>
+    <div class="splash-logo">E</div>
+    <div class="splash-title" aria-label="ESABAT">
+      <span style="animation-delay:0.15s">E</span>
+      <span style="animation-delay:0.24s">S</span>
+      <span style="animation-delay:0.33s">A</span>
+      <span style="animation-delay:0.42s">B</span>
+      <span style="animation-delay:0.51s">A</span>
+      <span style="animation-delay:0.60s">T</span>
+    </div>
+    <div class="splash-dots"><i></i><i></i><i></i><i></i></div>
+    <p id="splashTagline" class="mt-4 text-xs tracking-widest uppercase font-semibold" style="color: rgba(248, 250, 252, 0.72);"></p>
+    <p id="splashSub" class="mt-2 text-sm font-bold" style="color: #F5B942;"></p>
+    <p id="splashTap" class="mt-8 text-[11px]" style="color: rgba(248, 250, 252, 0.40);"></p>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Minimal Header: ONLY Language Switcher -->
+    <header class="sticky top-0 z-20 px-4 pt-3 pb-2 flex items-center justify-end" style="background-color: var(--bg);">
+      <div class="flex rounded-full p-0.5 border text-[11px] font-bold" style="background: var(--surface); border-color: var(--border);">
+        <button id="langBtnQQ" type="button" class="px-3 py-1 rounded-full transition-colors">QQ</button>
+        <button id="langBtnUZ" type="button" class="px-3 py-1 rounded-full transition-colors">UZ</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="px-4 pt-1"></main>
+
+    <!-- Floating Glass Pill Dock + Separate Circular Profile Button -->
+    <div class="dock-wrap">
+      <nav class="glass-dock" aria-label="Main navigation">
+        <button type="button" data-tab="home" class="dock-btn"></button>
+        <button type="button" data-tab="add" class="dock-btn"></button>
+        <button type="button" data-tab="history" class="dock-btn"></button>
+        <button type="button" data-tab="analytics" class="dock-btn"></button>
+      </nav>
+      <button type="button" id="profileFab" data-tab="more" class="profile-fab" aria-label="Profile"></button>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalRoot" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center modal-backdrop p-0 sm:p-4">
+    <div id="modalBox" class="w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto" style="background-color: var(--bg-elevated); border: 1px solid var(--border);"></div>
+  </div>
+
+  <!-- Toast with Optional Undo -->
+  <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl text-xs font-semibold text-white shadow-2xl flex items-center gap-3" style="background-color: #1C1F2A; border: 1px solid rgba(255,255,255,0.14);">
+    <span id="toastMsg"></span>
+    <button id="toastUndoBtn" type="button" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-bold" style="background: #F5B942; color: #0B0C10;"></button>
+  </div>
+
+  <script>
+    (function () {
+      const APP_VERSION = 'v2.0';
+
+      // Telegram WebApp integration (dynamic per-user!)
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      let tgUser = null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            tgUser = tg.initDataUnsafe.user;
+          }
+        } catch (e) {}
+      }
+
+      // Per-user isolated storage key so new users never see someone else's data
+      const USER_KEY_SUFFIX = tgUser && tgUser.id ? String(tgUser.id) : 'guest';
+      const STORAGE_KEY = 'esabat_v2_' + USER_KEY_SUFFIX;
+
+      const I18N = {
+        qq: {
+          splashTagline: 'Qarjıńızdı ańsat basqarıń',
+          splashSub: 'Kiris · Shıǵıs · Analitika',
+          splashTap: 'Dawam etiw ushın basıń',
+          guestName: 'Paydalanıwshı',
+          greetingMorning: 'Qayırlı tań',
+          greetingDay: 'Qayırlı kún',
+          greetingEvening: 'Qayırlı kesh',
+          greetingNight: 'Jaqsı túnler',
+          totalBalance: 'Ulıwma balans',
+          monthIncome: 'Kiris',
+          monthExpense: 'Shıǵıs',
+          expense: 'Shıǵıs',
+          income: 'Kiris',
+          transfer: 'Ótkizbe',
+          debts: 'Qarzlar',
+          myAccounts: 'ESABATLARIM',
+          manage: 'Basqarıw →',
+          primary: 'Tiykarǵı',
+          negative: 'minusta',
+          recurringTitle: 'TÁKIRARLANATUǴÍN TÓLEMLER',
+          payBtn: 'Tólew',
+          topExpenses: 'EŃ KÓP SHÍǴÍS',
+          analyticsLink: 'Analitika →',
+          recentOps: 'SOŃǴÍ ÁMELIYATLAR',
+          allLink: 'Hámmesi →',
+          noOpsTitle: 'Házirshe ámeliyat joq',
+          noOpsSub: 'Birinshi kiris yamasa shıǵısıńızdı qosıń — bul jerde kórinedi.',
+          addBtn: '+ Qosıw',
+          tabHome: 'Bas',
+          tabAdd: 'Qosıw',
+          tabHistory: 'Tariyx',
+          tabAnalytics: 'Analitika',
+          addTitle: 'Qosıw',
+          editTitle: 'Ámeliyattı ózgertiw',
+          whichAccount: 'QAYSÍ ESABATTAN',
+          toAccount: 'QAYSÍ ESABATQA',
+          balanceLabel: 'balansı',
+          categoryLabel: 'KATEGORIYA',
+          optional: 'ıxtıyarlı',
+          manageCats: 'Basqarıw',
+          newCat: 'Jańa',
+          notePlaceholder: 'Túsindirme (mısalı: túski awqat)',
+          saveBtn: 'Saqlaw',
+          updateBtn: 'Jańalaw',
+          historyTitle: 'Tariyx',
+          reportBtn: 'Esabat',
+          searchPlaceholder: 'Izlew: túsindirme, kategoriya, summa',
+          all: 'Hámmesi',
+          allMonths: 'Barlıq ay',
+          noTxFound: 'Tranzakciya tabılmadı',
+          noTxSub: 'Bul filtr boyınsha ámeliyat joq. Basqa ay yamasa túrin tańlap kóriń.',
+          today: 'BÚGIN',
+          yesterday: 'KESHE',
+          analyticsTitle: 'Analitika',
+          thisMonth: 'Usı ay',
+          prevMonth: 'Ótken ay',
+          netBalance: 'Qaldıq',
+          noDataAnalytics: 'Diagramma ushın házirshe shıǵıs joq.',
+          dailyExpense: 'KÚNLIK SHÍǴÍS',
+          dailyAvg: 'kúnlik ortasha',
+          monthlyDynamics: 'AYLAR BOYÍNSHA DINAMIKA',
+          dynamicsLegend: 'Baǵanalar — kiris/shıǵıs, sızıq — taza nátiyje',
+          netResult: 'Taza nátiyje',
+          byCategory: 'KATEGORIYALAR BOYÍNSHA',
+          biggestExpenses: 'EŃ ÚLKEN SHÍǴÍSLAR',
+          downloadMonthReport: 'esabatın júklew',
+          profileTitle: 'Profil',
+          opsCount: 'ámeliyat',
+          themeTitle: 'KÓRINIS (MAVZU)',
+          themes: {
+            graphite: 'Grafit',
+            emerald: 'Zumrad',
+            obsidian: 'Obsidian',
+            light: 'Jaqtı'
+          },
+          financeSection: 'QARJÍ',
+          accountsTile: 'Esabatlar',
+          accountsSub: 'esabat · ≈',
+          transferSub: 'Esabatlar arasında',
+          budgetTile: 'Byudjet',
+          budgetSub: 'Limit qoyıń',
+          debtsSub: 'Qarz joq',
+          debtsActive: 'aktiv qarz',
+          goalsTile: 'Maqsetler',
+          goalsSub: 'Maqset qoyıń',
+          recurringTile: 'Tákirar tólem',
+          recurringSub: 'Aylıq esletpe',
+          reportSub: 'CSV / JSON júklew',
+          appSection: 'QOSÍMSHA',
+          language: 'Til',
+          inviteFriends: 'Doslardı shaqırıw',
+          inviteSub: 'Ssilkanı kóshirip jiberiń',
+          clearData: 'Maǵlıwmatlardı tazalaw',
+          clearDataSub: 'Barlıq ámeliyatlardı óshiriw',
+          about: 'Biz haqqımızda',
+          aboutSub: 'Versiya, baylanıs hám shaǵımlar',
+          aboutDesc: 'Esabat — jeke qarjıńızdı ańsat hám tez qadaǵalaw ushın jaratılǵan Telegram Mini App.',
+          aboutVersion: 'Bot versiyası',
+          aboutContact: 'Usınıs hám shaǵımlar ushın baylanıs',
+          saveOk: 'Ámeliyat saqlandı!',
+          updateOk: 'Ámeliyat jańalandı!',
+          deletedOk: 'Óshirildi',
+          undoBtn: 'Qaytarıw',
+          undoneOk: 'Qaytarıldı!',
+          enterAmount: 'Summanı kirgiziń!',
+          copied: 'Kóshirildi!',
+          cancel: 'Biykar',
+          delete: 'Óshiriw',
+          edit: 'Ózgertiw',
+          close: 'Jabıw',
+          confirmClearTitle: 'Barlıq maǵlıwmatlar óshirilsin be?',
+          confirmClearSub: 'Bul ámeldi keyin qaytarıp bolmaydı.',
+          editName: 'Atıńız',
+          saveName: 'Saqlaw',
+          transferSuccess: 'Ótkizbe orınlandı!',
+          debtGive: 'Berdim',
+          debtTake: 'Aldım',
+          debtGiveTotal: 'Men beriwi kerek emes (maǵan beriledi)',
+          debtTakeTotal: 'Men qaytarıwım kerek',
+          debtPerson: 'Kim (atı)',
+          debtPaid: 'Jabıw',
+          debtEmpty: 'Házirshe qarz jazılmaǵan.',
+          goalName: 'Maqset atı',
+          goalTarget: 'Maqset summası',
+          budgetLimit: 'Aylıq limit (som)',
+          budgetUsed: 'jumsaldı',
+          budgetLeft: 'qaldı',
+          budgetOver: 'limitten ótti',
+          recNamePlaceholder: 'Mısalı: Internet, Ijara',
+          recEmpty: 'Házirshe tákirarlanatuǵın tólem joq.',
+          exportCsv: 'CSV / Excel júklew',
+          exportJson: 'JSON rezerv kóshirme',
+          importJson: 'JSON tiklew',
+          catName: 'Kategoriya atı',
+          customCatsEmpty: 'Ózińiz qosqan kategoriya joq.',
+          accountCash: 'Naq',
+          accountCard: 'Karta',
+          cats: {
+            food: 'Awqat',
+            transport: 'Transport',
+            clothes: 'Kiyim',
+            market: 'Bazar',
+            utility: 'Kommunal',
+            health: 'Densaulıq',
+            fun: 'Kewil ashıw',
+            edu: 'Bilim',
+            salary: 'Aylıq',
+            business: 'Biznes',
+            bonus: 'Bonus',
+            gift: 'Sawǵa',
+            invest: 'Investiciya',
+            other: 'Basqa'
+          },
+          months: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'],
+          monthsShort: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
+          thousandWord: 'mıń',
+          currencyLabel: 'som'
+        },
+        uz: {
+          splashTagline: 'Moliyangizni oson boshqaring',
+          splashSub: 'Kirim · Chiqim · Analitika',
+          splashTap: 'Davom etish uchun bosing',
+          guestName: 'Foydalanuvchi',
+          greetingMorning: 'Xayrli tong',
+          greetingDay: 'Xayrli kun',
+          greetingEvening: 'Xayrli kech',
+          greetingNight: 'Yaxshi tunlar',
+          totalBalance: 'Umumiy balans',
+          monthIncome: 'Kirim',
+          monthExpense: 'Chiqim',
+          expense: 'Chiqim',
+          income: 'Kirim',
+          transfer: 'O‘tkazma',
+          debts: 'Qarzlar',
+          myAccounts: 'HISOBLARIM',
+          manage: 'Boshqarish →',
+          primary: 'Asosiy',
+          negative: 'minusda',
+          recurringTitle: 'TAKRORLANUVCHI TO‘LOVLAR',
+          payBtn: 'To‘lash',
+          topExpenses: 'ENG KO‘P XARAJAT',
+          analyticsLink: 'Analitika →',
+          recentOps: 'SO‘NGGI AMALIYOTLAR',
+          allLink: 'Hammasi →',
+          noOpsTitle: 'Hali amaliyot yo‘q',
+          noOpsSub: 'Birinchi kirim yoki chiqimingizni qo‘shing — bu yerda ko‘rinadi.',
+          addBtn: '+ Qo‘shish',
+          tabHome: 'Asosiy',
+          tabAdd: 'Qo‘shish',
+          tabHistory: 'Tarix',
+          tabAnalytics: 'Analitika',
+          addTitle: 'Qo‘shish',
+          editTitle: 'Amaliyotni tahrirlash',
+          whichAccount: 'QAYSI HISOBDAN',
+          toAccount: 'QAYSI HISOBGA',
+          balanceLabel: 'balansi',
+          categoryLabel: 'KATEGORIYA',
+          optional: 'ixtiyoriy',
+          manageCats: 'Boshqarish',
+          newCat: 'Yangi',
+          notePlaceholder: 'Izoh (masalan: tushlik)',
+          saveBtn: 'Saqlash',
+          updateBtn: 'Yangilash',
+          historyTitle: 'Tarix',
+          reportBtn: 'Hisobot',
+          searchPlaceholder: 'Qidirish: izoh, kategoriya, summa',
+          all: 'Barchasi',
+          allMonths: 'Barcha oy',
+          noTxFound: 'Tranzaksiya topilmadi',
+          noTxSub: 'Ushbu filtr bo‘yicha amaliyot yo‘q. Boshqa oy yoki turni tanlab ko‘ring.',
+          today: 'BUGUN',
+          yesterday: 'KECHA',
+          analyticsTitle: 'Analitika',
+          thisMonth: 'Shu oy',
+          prevMonth: 'O‘tgan oy',
+          netBalance: 'Qoldiq',
+          noDataAnalytics: 'Diagramma uchun hali chiqim yo‘q.',
+          dailyExpense: 'KUNLIK XARAJAT',
+          dailyAvg: 'kunlik o‘rtacha',
+          monthlyDynamics: 'OYLAR BO‘YICHA DINAMIKA',
+          dynamicsLegend: 'Ustunlar — kirim/chiqim, chiziq — sof natija',
+          netResult: 'Sof natija',
+          byCategory: 'KATEGORIYALAR BO‘YICHA',
+          biggestExpenses: 'ENG YIRIK XARAJATLAR',
+          downloadMonthReport: 'hisobotini yuklash',
+          profileTitle: 'Profil',
+          opsCount: 'ta amaliyot',
+          themeTitle: 'MAVZU (KO‘RINISH)',
+          themes: {
+            graphite: 'Grafit',
+            emerald: 'Zumrad',
+            obsidian: 'Obsidian',
+            light: 'Yorug‘'
+          },
+          financeSection: 'MOLIYA',
+          accountsTile: 'Hisoblar',
+          accountsSub: 'ta · ≈',
+          transferSub: 'Hisoblar orasida',
+          budgetTile: 'Budjet',
+          budgetSub: 'Limit qo‘ying',
+          debtsSub: 'Qarz yo‘q',
+          debtsActive: 'ta faol qarz',
+          goalsTile: 'Maqsadlar',
+          goalsSub: 'Maqsad qo‘ying',
+          recurringTile: 'Takror to‘lov',
+          recurringSub: 'Oylik eslatma',
+          reportSub: 'CSV / JSON yuklash',
+          appSection: 'ILOVA',
+          language: 'Til',
+          inviteFriends: 'Do‘stlarni taklif qilish',
+          inviteSub: 'Havolani nusxalab ulashing',
+          clearData: 'Ma’lumotlarni tozalash',
+          clearDataSub: 'Barcha amaliyotlarni o‘chirish',
+          about: 'Biz haqimizda',
+          aboutSub: 'Versiya, aloqa va shikoyatlar',
+          aboutDesc: 'Esabat — shaxsiy moliyangizni oson va tez nazorat qilish uchun yaratilgan Telegram Mini App.',
+          aboutVersion: 'Bot versiyasi',
+          aboutContact: 'Taklif va shikoyatlar uchun aloqa',
+          saveOk: 'Amaliyot saqlandi!',
+          updateOk: 'Amaliyot yangilandi!',
+          deletedOk: 'O‘chirildi',
+          undoBtn: 'Qaytarish',
+          undoneOk: 'Qaytarildi!',
+          enterAmount: 'Summani kiriting!',
+          copied: 'Nusxalandi!',
+          cancel: 'Bekor',
+          delete: 'O‘chirish',
+          edit: 'Tahrirlash',
+          close: 'Yopish',
+          confirmClearTitle: 'Barcha ma’lumotlar o‘chirilsinmi?',
+          confirmClearSub: 'Bu amalni keyin qaytarib bo‘lmaydi.',
+          editName: 'Ismingiz',
+          saveName: 'Saqlash',
+          transferSuccess: 'O‘tkazma bajarildi!',
+          debtGive: 'Berdim',
+          debtTake: 'Oldim',
+          debtGiveTotal: 'Menga berilishi kerak',
+          debtTakeTotal: 'Men qaytarishim kerak',
+          debtPerson: 'Kim (ismi)',
+          debtPaid: 'Yopish',
+          debtEmpty: 'Hozircha qarz yozilmagan.',
+          goalName: 'Maqsad nomi',
+          goalTarget: 'Maqsad summasi',
+          budgetLimit: 'Oylik limit (so‘m)',
+          budgetUsed: 'sarflandi',
+          budgetLeft: 'qoldi',
+          budgetOver: 'limitdan oshdi',
+          recNamePlaceholder: 'Masalan: Internet, Ijara',
+          recEmpty: 'Hozircha takrorlanuvchi to‘lov yo‘q.',
+          exportCsv: 'CSV / Excel yuklash',
+          exportJson: 'JSON zaxira nusxa',
+          importJson: 'JSON tiklash',
+          catName: 'Kategoriya nomi',
+          customCatsEmpty: 'O‘zingiz qo‘shgan kategoriya yo‘q.',
+          accountCash: 'Naqd',
+          accountCard: 'Karta',
+          cats: {
+            food: 'Ovqat',
+            transport: 'Transport',
+            clothes: 'Kiyim',
+            market: 'Bozor',
+            utility: 'Kommunal',
+            health: 'Sog‘liq',
+            fun: 'Ko‘ngilochar',
+            edu: 'Ta’lim',
+            salary: 'Ish haqi',
+            business: 'Biznes',
+            bonus: 'Bonus',
+            gift: 'Sovg‘a',
+            invest: 'Investitsiya',
+            other: 'Boshqa'
+          },
+          months: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'],
+          monthsShort: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
+          thousandWord: 'ming',
+          currencyLabel: 'so‘m'
+        }
+      };
+
+      const DEFAULT_CATEGORIES = [
+        { id: 'food', type: 'expense', emoji: '🍔', builtin: true, color: '#F97316' },
+        { id: 'transport', type: 'expense', emoji: '🚕', builtin: true, color: '#3B82F6' },
+        { id: 'clothes', type: 'expense', emoji: '👕', builtin: true, color: '#06B6D4' },
+        { id: 'market', type: 'expense', emoji: '🛒', builtin: true, color: '#EAB308' },
+        { id: 'utility', type: 'expense', emoji: '💡', builtin: true, color: '#A855F7' },
+        { id: 'health', type: 'expense', emoji: '💊', builtin: true, color: '#EF4444' },
+        { id: 'fun', type: 'expense', emoji: '🎬', builtin: true, color: '#10B981' },
+        { id: 'edu', type: 'expense', emoji: '📚', builtin: true, color: '#6366F1' },
+        { id: 'salary', type: 'income', emoji: '💼', builtin: true, color: '#10B981' },
+        { id: 'business', type: 'income', emoji: '📈', builtin: true, color: '#3B82F6' },
+        { id: 'bonus', type: 'income', emoji: '🎁', builtin: true, color: '#F5B942' },
+        { id: 'gift', type: 'income', emoji: '🎉', builtin: true, color: '#EC4899' },
+        { id: 'invest', type: 'income', emoji: '💎', builtin: true, color: '#8B5CF6' },
+        { id: 'other', type: 'income', emoji: '💰', builtin: true, color: '#14B8A6' }
+      ];
+
+      function defaultState() {
+        return {
+          lang: 'qq',
+          theme: 'graphite',
+          hideBalance: false,
+          userName: (tgUser && tgUser.first_name) ? tgUser.first_name : '',
+          budgetMonthly: 0,
+          accounts: [
+            { id: 'cash', balance: 0, icon: '💵', isPrimary: true },
+            { id: 'card', balance: 0, icon: '💳', isPrimary: false }
+          ],
+          categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+          transactions: [],
+          debts: [],
+          goals: [],
+          recurring: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(defaultState(), parsed);
+          // Ensure ONLY Naq & Karta (no USD left over)
+          merged.accounts = [
+            { id: 'cash', balance: Number((parsed.accounts || []).find(a => a.id === 'cash')?.balance) || 0, icon: '💵', isPrimary: true },
+            { id: 'card', balance: Number((parsed.accounts || []).find(a => a.id === 'card')?.balance) || 0, icon: '💳', isPrimary: false }
+          ];
+          if (!['graphite', 'emerald', 'obsidian', 'light'].includes(merged.theme)) {
+            merged.theme = 'graphite';
+          }
+          // Always pick up Telegram first_name when available if not customized
+          if (!merged.userName && tgUser && tgUser.first_name) {
+            merged.userName = tgUser.first_name;
+          }
+          return merged;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let activeTab = 'home';
+      let addDraft = {
+        editId: null,
+        type: 'expense',
+        accountId: 'cash',
+        amountStr: '0',
+        categoryId: 'food',
+        note: ''
+      };
+      let historyFilter = { query: '', type: 'all', month: 'all' };
+      let analyticsPeriod = 'this';
+      let lastDeletedTx = null;
+      let chartDaily = null;
+      let chartMonthly = null;
+      let chartDoughnut = null;
+
+      function haptic() {
+        try {
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+        } catch (e) {}
+      }
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.uz[key] || key;
+      }
+
+      function displayUserName() {
+        if (state.userName && state.userName.trim()) return state.userName.trim();
+        if (tgUser && tgUser.first_name) return tgUser.first_name;
+        return t('guestName');
+      }
+
+      function catName(catId) {
+        const cat = state.categories.find(c => c.id === catId);
+        if (!cat) return catId;
+        if (cat.builtin && I18N[state.lang].cats[cat.id]) return I18N[state.lang].cats[cat.id];
+        return cat.name || cat.id;
+      }
+
+      function accName(accId) {
+        return accId === 'card' ? t('accountCard') : t('accountCash');
+      }
+
+      function fmtNum(n) {
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.round(Math.abs(Number(n) || 0));
+        return sign + abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function fmtBalance(n) {
+        if (state.hideBalance) return '••••••';
+        return fmtNum(n);
+      }
+
+      function getGreeting() {
+        const h = new Date().getHours();
+        if (h >= 5 && h < 12) return t('greetingMorning');
+        if (h >= 12 && h < 18) return t('greetingDay');
+        if (h >= 18 && h < 22) return t('greetingEvening');
+        return t('greetingNight');
+      }
+
+      function getTotalBalance() {
+        return state.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+      }
+
+      function getMonthKey(iso) {
+        const d = new Date(iso);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function currentMonthKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function prevMonthKey(offset = 1) {
+        const d = new Date();
+        d.setMonth(d.getMonth() - offset);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function monthLabel(key) {
+        const parts = key.split('-');
+        const mIdx = parseInt(parts[1], 10) - 1;
+        return (I18N[state.lang].months[mIdx] || parts[1]) + ' ' + parts[0];
+      }
+
+      function dayLabel(iso) {
+        const d = new Date(iso);
+        const now = new Date();
+        const yest = new Date();
+        yest.setDate(now.getDate() - 1);
+        if (d.toDateString() === now.toDateString()) return t('today');
+        if (d.toDateString() === yest.toDateString()) return t('yesterday');
+        return d.getDate() + ' ' + I18N[state.lang].months[d.getMonth()];
+      }
+
+      function dateShort(iso) {
+        const d = new Date(iso);
+        return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear() + ' ' + timeLabel(iso);
+      }
+
+      function timeLabel(iso) {
+        const d = new Date(iso);
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme || 'graphite');
+      }
+
+      function showToast(msg, withUndo = false) {
+        const el = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMsg');
+        const undoBtn = document.getElementById('toastUndoBtn');
+        msgEl.textContent = msg;
+        if (withUndo && lastDeletedTx) {
+          undoBtn.textContent = t('undoBtn');
+          undoBtn.classList.remove('hidden');
+        } else {
+          undoBtn.classList.add('hidden');
+        }
+        el.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.add('hidden');
+          if (!withUndo) lastDeletedTx = null;
+        }, withUndo ? 4200 : 2200);
+      }
+
+      document.getElementById('toastUndoBtn').addEventListener('click', () => {
+        if (!lastDeletedTx) return;
+        const { tx, index } = lastDeletedTx;
+        lastDeletedTx = null;
+        if (tx.type === 'transfer') {
+          const fromAcc = state.accounts.find(a => a.id === tx.fromId);
+          const toAcc = state.accounts.find(a => a.id === tx.toId);
+          if (fromAcc) fromAcc.balance -= Number(tx.amount);
+          if (toAcc) toAcc.balance += Number(tx.amount);
+        } else {
+          const acc = state.accounts.find(a => a.id === tx.accountId);
+          if (acc) {
+            if (tx.type === 'expense') acc.balance -= Number(tx.amount);
+            else acc.balance += Number(tx.amount);
+          }
+        }
+        state.transactions.splice(Math.min(index, state.transactions.length), 0, tx);
+        saveState();
+        document.getElementById('toast').classList.add('hidden');
+        showToast(t('undoneOk'));
+        renderAll();
+      });
+
+      function openModal(html) {
+        document.getElementById('modalBox').innerHTML = html;
+        document.getElementById('modalRoot').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('modalRoot').classList.add('hidden');
+      }
+
+      document.getElementById('modalRoot').addEventListener('click', (e) => {
+        if (e.target.id === 'modalRoot') closeModal();
+      });
+
+      function updateLangButtons() {
+        const qq = document.getElementById('langBtnQQ');
+        const uz = document.getElementById('langBtnUZ');
+        const activeBg = 'var(--accent)';
+        const activeFg = 'var(--accent-text)';
+        if (state.lang === 'qq') {
+          qq.style.background = activeBg;
+          qq.style.color = activeFg;
+          uz.style.background = 'transparent';
+          uz.style.color = 'var(--text-muted)';
+        } else {
+          uz.style.background = activeBg;
+          uz.style.color = activeFg;
+          qq.style.background = 'transparent';
+          qq.style.color = 'var(--text-muted)';
+        }
+      }
+
+      document.getElementById('langBtnQQ').addEventListener('click', () => {
+        haptic(); state.lang = 'qq'; saveState(); renderAll();
+      });
+      document.getElementById('langBtnUZ').addEventListener('click', () => {
+        haptic(); state.lang = 'uz'; saveState(); renderAll();
+      });
+
+      // Dock Icons
+      const DOCK_ICONS = {
+        home: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>',
+        add: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v8M8 12h8"/></svg>',
+        history: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 11-3.2-6.9M21 4v5h-5"/></svg>',
+        analytics: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 20V12m7 8V5m7 15v-9"/></svg>'
+      };
+
+      function renderDock() {
+        const labels = {
+          home: t('tabHome'),
+          add: t('tabAdd'),
+          history: t('tabHistory'),
+          analytics: t('tabAnalytics')
+        };
+        document.querySelectorAll('.dock-btn').forEach(btn => {
+          const tab = btn.dataset.tab;
+          btn.classList.toggle('active', tab === activeTab);
+          btn.innerHTML = DOCK_ICONS[tab] + '<span>' + labels[tab] + '</span>';
+        });
+
+        const fab = document.getElementById('profileFab');
+        fab.classList.toggle('active', activeTab === 'more');
+        const photoUrl = tgUser && tgUser.photo_url ? tgUser.photo_url : '';
+        const fallbackAvatar = `<span class="w-full h-full rounded-full flex items-center justify-center font-extrabold text-lg text-white" style="background: linear-gradient(135deg, #F5B942, #EF4444);">${escHtml(displayUserName().charAt(0).toUpperCase())}</span>`;
+        if (photoUrl) {
+          fab.innerHTML = `<img id="profileFabImg" src="${escHtml(photoUrl)}" alt="Profile" class="w-full h-full rounded-full object-cover" />`;
+          const pImg = document.getElementById('profileFabImg');
+          if (pImg) pImg.addEventListener('error', () => { fab.innerHTML = fallbackAvatar; });
+        } else {
+          fab.innerHTML = `<span class="w-full h-full rounded-full flex items-center justify-center font-extrabold text-lg text-white" style="background: linear-gradient(135deg, #F5B942, #EF4444);">${escHtml(displayUserName().charAt(0).toUpperCase())}</span>`;
+        }
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic();
+          const nextTab = btn.dataset.tab;
+          if (nextTab === 'add' && activeTab !== 'add') {
+            addDraft.editId = null;
+          }
+          activeTab = nextTab;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Transactions CRUD
+      function recordTransaction(type, accountId, amount, categoryId, note, dateIso) {
+        const acc = state.accounts.find(a => a.id === accountId);
+        if (!acc) return;
+        const numAmt = Number(amount);
+        if (!numAmt || numAmt <= 0) return;
+
+        if (type === 'expense') acc.balance = Number(acc.balance) - numAmt;
+        else if (type === 'income') acc.balance = Number(acc.balance) + numAmt;
+
+        state.transactions.unshift({
+          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type,
+          accountId,
+          amount: numAmt,
+          categoryId: categoryId || (type === 'income' ? 'other' : 'food'),
+          note: (note || '').trim(),
+          date: dateIso || new Date().toISOString()
+        });
+        saveState();
+      }
+
+      function updateTransaction(txId, newType, newAccId, newAmt, newCatId, newNote) {
+        const tx = state.transactions.find(x => x.id === txId);
+        if (!tx || tx.type === 'transfer') return;
+        // Revert old effect
+        const oldAcc = state.accounts.find(a => a.id === tx.accountId);
+        if (oldAcc) {
+          if (tx.type === 'expense') oldAcc.balance += Number(tx.amount);
+          else oldAcc.balance -= Number(tx.amount);
+        }
+        // Apply new effect
+        const newAcc = state.accounts.find(a => a.id === newAccId);
+        if (newAcc) {
+          if (newType === 'expense') newAcc.balance -= Number(newAmt);
+          else newAcc.balance += Number(newAmt);
+        }
+        tx.type = newType;
+        tx.accountId = newAccId;
+        tx.amount = Number(newAmt);
+        tx.categoryId = newCatId;
+        tx.note = (newNote || '').trim();
+        saveState();
+      }
+
+      function deleteTransaction(txId) {
+        const idx = state.transactions.findIndex(x => x.id === txId);
+        if (idx === -1) return;
+        const tx = state.transactions[idx];
+        lastDeletedTx = { tx: JSON.parse(JSON.stringify(tx)), index: idx };
+
+        if (tx.type === 'transfer') {
+          const fromAcc = state.accounts.find(a => a.id === tx.fromId);
+          const toAcc = state.accounts.find(a => a.id === tx.toId);
+          if (fromAcc) fromAcc.balance += Number(tx.amount);
+          if (toAcc) toAcc.balance -= Number(tx.amount);
+        } else {
+          const acc = state.accounts.find(a => a.id === tx.accountId);
+          if (acc) {
+            if (tx.type === 'expense') acc.balance += Number(tx.amount);
+            else acc.balance -= Number(tx.amount);
+          }
+        }
+        state.transactions.splice(idx, 1);
+        saveState();
+        closeModal();
+        renderAll();
+        showToast(t('deletedOk'), true);
+      }
+
+
+
+      // ========================
+      // RENDER: HOME
+      // ========================
+      function renderHome() {
+        const total = getTotalBalance();
+        const curMonth = currentMonthKey();
+
+        let monthInc = 0;
+        let monthExp = 0;
+        const catTotals = {};
+        state.transactions.forEach(tx => {
+          if (getMonthKey(tx.date) === curMonth) {
+            if (tx.type === 'income') monthInc += Number(tx.amount) || 0;
+            if (tx.type === 'expense') {
+              const v = Number(tx.amount) || 0;
+              monthExp += v;
+              catTotals[tx.categoryId] = (catTotals[tx.categoryId] || 0) + v;
+            }
+          }
+        });
+
+        const topList = Object.entries(catTotals).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        const maxVal = topList.length ? topList[0][1] : 1;
+        const recent = state.transactions.slice(0, 5);
+        const budgetPct = state.budgetMonthly > 0 ? Math.min(100, Math.round((monthExp / state.budgetMonthly) * 100)) : 0;
+
+        let html = `
+          <!-- Hero Balance Card -->
+          <div class="hero-card p-5 mb-4 relative overflow-hidden">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs font-medium" style="color: var(--hero-muted);">${getGreeting()}</p>
+                <p class="text-lg font-bold mt-0.5">${escHtml(displayUserName())}</p>
+              </div>
+              <button id="toggleEyeBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-sm" style="background: rgba(255,255,255,0.12); color: var(--hero-text);" aria-label="Hide or show balance">
+                ${state.hideBalance ? '🙈' : '👁'}
+              </button>
+            </div>
+            <div class="mt-4">
+              <p class="text-[11px] font-medium" style="color: var(--hero-muted);">${t('totalBalance')}</p>
+              <p class="text-3xl font-extrabold tracking-tight mt-0.5">${fmtBalance(total)} <span class="text-base font-medium" style="color: var(--hero-muted);">${t('currencyLabel')}</span></p>
+            </div>
+            <div class="flex gap-2 mt-3.5 flex-wrap">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background: rgba(16, 185, 129, 0.20); color: #34D399;">↑ +${state.hideBalance ? '•••' : fmtNum(monthInc)}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold" style="background: rgba(239, 68, 68, 0.20); color: #FCA5A5;">↓ -${state.hideBalance ? '•••' : fmtNum(monthExp)}</span>
+            </div>
+            ${state.budgetMonthly > 0 ? `
+              <div class="mt-3.5 pt-3" style="border-top: 1px solid rgba(255,255,255,0.10);">
+                <div class="flex justify-between text-[10px] font-semibold mb-1" style="color: var(--hero-muted);">
+                  <span>${t('budgetTile')} (${budgetPct}%)</span>
+                  <span>${state.hideBalance ? '••••' : fmtNum(state.budgetMonthly)} ${t('currencyLabel')}</span>
+                </div>
+                <div class="h-1.5 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.14);">
+                  <div class="h-full rounded-full" style="width: ${budgetPct}%; background: ${monthExp > state.budgetMonthly ? '#EF4444' : '#F5B942'};"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 4 Circular Quick Actions -->
+          <div class="grid grid-cols-4 gap-2 mb-5">
+            <button type="button" data-quick="expense" class="flex flex-col items-center gap-1.5 active:scale-95 transition-transform">
+              <span class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl border" style="background: var(--red-soft); color: var(--red); border-color: rgba(239,68,68,0.22);">−</span>
+              <span class="text-[11px] font-semibold">${t('expense')}</span>
+            </button>
+            <button type="button" data-quick="income" class="flex flex-col items-center gap-1.5 active:scale-95 transition-transform">
+              <span class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl border" style="background: var(--green-soft); color: var(--green); border-color: rgba(16,185,129,0.22);">+</span>
+              <span class="text-[11px] font-semibold">${t('income')}</span>
+            </button>
+            <button type="button" data-quick="transfer" class="flex flex-col items-center gap-1.5 active:scale-95 transition-transform">
+              <span class="w-12 h-12 rounded-full flex items-center justify-center text-lg border" style="background: var(--accent-soft); color: var(--accent); border-color: rgba(245,185,66,0.28);">⇄</span>
+              <span class="text-[11px] font-semibold">${t('transfer')}</span>
+            </button>
+            <button type="button" data-quick="debts" class="flex flex-col items-center gap-1.5 active:scale-95 transition-transform">
+              <span class="w-12 h-12 rounded-full flex items-center justify-center text-lg border" style="background: var(--blue-soft); color: var(--blue); border-color: rgba(59,130,246,0.25);">🤝</span>
+              <span class="text-[11px] font-semibold">${t('debts')}</span>
+            </button>
+          </div>
+
+          <!-- 2 Accounts (Naq & Karta ONLY — NO USD) -->
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[11px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">${t('myAccounts')}</span>
+            <button id="manageAccBtn" type="button" class="text-xs font-semibold" style="color: var(--accent);">${t('manage')}</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 mb-5">
+            ${state.accounts.map(acc => `
+              <div class="${acc.id === 'cash' ? 'acc-cash-card' : 'acc-card-card'} p-3.5">
+                <div class="flex items-center justify-between gap-1 mb-2.5">
+                  <span class="text-xs font-bold flex items-center gap-1">${acc.icon} ${escHtml(accName(acc.id))}</span>
+                  ${acc.isPrimary ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">★</span>` : ''}
+                </div>
+                <p class="text-lg font-extrabold leading-tight">${fmtBalance(acc.balance)}</p>
+                <p class="text-[10px] mt-0.5" style="color: var(--acc-muted);">UZS${acc.balance < 0 ? ' · ⚠️ ' + t('negative') : ''}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        // Recurring payments quick strip (only if user has added recurring items)
+        if (state.recurring.length) {
+          html += `
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">${t('recurringTitle')}</span>
+            </div>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar mb-5 pb-1">
+              ${state.recurring.map(r => `
+                <div class="card px-3.5 py-2.5 shrink-0 flex items-center gap-3">
+                  <div>
+                    <p class="text-xs font-bold">${escHtml(r.name)}</p>
+                    <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${fmtNum(r.amount)} ${t('currencyLabel')}</p>
+                  </div>
+                  <button type="button" data-payrec="${r.id}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold" style="background: var(--accent); color: var(--accent-text);">${t('payBtn')}</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        // Top Expenses
+        if (topList.length) {
+          html += `
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[11px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">${I18N[state.lang].months[new Date().getMonth()].toUpperCase()}: ${t('topExpenses')}</span>
+              <button id="homeAnalyticsBtn" type="button" class="text-xs font-semibold" style="color: var(--accent);">${t('analyticsLink')}</button>
+            </div>
+            <div class="card p-3.5 mb-5 space-y-3">
+              ${topList.map(([catId, val]) => {
+                const cat = state.categories.find(c => c.id === catId) || { emoji: '📦', color: '#F5B942' };
+                const pct = Math.max(6, Math.round((val / maxVal) * 100));
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                      <span class="flex items-center gap-1.5"><span>${cat.emoji}</span>${escHtml(catName(catId))}</span>
+                      <span>${state.hideBalance ? '••••' : fmtNum(val) + ' UZS'}</span>
+                    </div>
+                    <div class="h-1.5 rounded-full overflow-hidden surface-in-card" style="background: var(--surface);">
+                      <div class="h-full rounded-full" style="width: ${pct}%; background: ${cat.color || '#F5B942'};"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // Recent Operations
+        html += `
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[11px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">${t('recentOps')}</span>
+            <button id="homeHistoryBtn" type="button" class="text-xs font-semibold" style="color: var(--accent);">${t('allLink')}</button>
+          </div>
+        `;
+        if (!recent.length) {
+          html += `
+            <div class="card p-8 flex flex-col items-center text-center mb-4">
+              <div class="text-4xl mb-3">📭</div>
+              <p class="text-base font-bold">${t('noOpsTitle')}</p>
+              <p class="text-xs mt-1 max-w-[240px] muted-in-card" style="color: var(--text-muted);">${t('noOpsSub')}</p>
+              <button id="emptyAddBtn" type="button" class="mt-4 px-5 py-2.5 rounded-full text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('addBtn')}</button>
+            </div>
+          `;
+        } else {
+          html += `<div class="card p-2.5 space-y-2 mb-4">${renderTxRows(recent)}</div>`;
+        }
+        return html;
+      }
+
+      function renderTxRows(list) {
+        return list.map(tx => {
+          if (tx.type === 'transfer') {
+            return `
+              <button type="button" data-txid="${tx.id}" class="tx-row surface-in-card w-full flex items-center justify-between p-2.5 rounded-2xl text-left border" style="background: var(--surface); border-color: var(--border);">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0" style="background: var(--accent-soft); color: var(--accent);">⇄</span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold truncate">${escHtml(accName(tx.fromId))} → ${escHtml(accName(tx.toId))}</p>
+                    <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${timeLabel(tx.date)}${tx.note ? ' · ' + escHtml(tx.note) : ''}</p>
+                  </div>
+                </div>
+                <span class="text-sm font-bold shrink-0 ml-2" style="color: var(--accent);">${state.hideBalance ? '••••' : fmtNum(tx.amount) + ' UZS'}</span>
+              </button>
+            `;
+          }
+          const cat = state.categories.find(c => c.id === tx.categoryId) || { emoji: '💰' };
+          const isExp = tx.type === 'expense';
+          return `
+            <button type="button" data-txid="${tx.id}" class="tx-row surface-in-card w-full flex items-center justify-between p-2.5 rounded-2xl text-left border" style="background: var(--surface); border-color: var(--border);">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0" style="background: ${isExp ? 'var(--red-soft)' : 'var(--green-soft)'};">${cat.emoji}</span>
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold truncate">${escHtml(catName(tx.categoryId))}${tx.note ? ' · ' + escHtml(tx.note) : ''}</p>
+                  <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${escHtml(accName(tx.accountId))} · ${timeLabel(tx.date)}</p>
+                </div>
+              </div>
+              <span class="text-sm font-bold shrink-0 ml-2" style="color: ${isExp ? 'var(--red)' : 'var(--green)'};">${state.hideBalance ? '••••' : (isExp ? '-' : '+') + fmtNum(tx.amount) + ' UZS'}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // ========================
+      // RENDER: ADD / EDIT
+      // ========================
+      function renderAdd() {
+        const acc = state.accounts.find(a => a.id === addDraft.accountId) || state.accounts[0];
+        const isExp = addDraft.type === 'expense';
+        const filteredCats = state.categories.filter(c => c.type === addDraft.type);
+        if (!filteredCats.some(c => c.id === addDraft.categoryId)) {
+          addDraft.categoryId = filteredCats.length ? filteredCats[0].id : 'food';
+        }
+        const rawAmt = Number(addDraft.amountStr) || 0;
+        const quickChips = [5000, 10000, 20000, 50000, 100000, 500000];
+
+        return `
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xl font-bold">${addDraft.editId ? t('editTitle') : t('addTitle')}</h2>
+            <button id="addTransferBtn" type="button" class="surface-btn px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1">⇄ ${t('transfer')}</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <button id="typeExpBtn" type="button" class="py-2.5 rounded-2xl text-sm font-bold border" style="background: ${isExp ? 'var(--red-soft)' : 'var(--surface)'}; border-color: ${isExp ? 'var(--red)' : 'var(--border)'}; color: ${isExp ? 'var(--red)' : 'var(--text-muted)'};">🔴 ${t('expense')}</button>
+            <button id="typeIncBtn" type="button" class="py-2.5 rounded-2xl text-sm font-bold border" style="background: ${!isExp ? 'var(--green-soft)' : 'var(--surface)'}; border-color: ${!isExp ? 'var(--green)' : 'var(--border)'}; color: ${!isExp ? 'var(--green)' : 'var(--text-muted)'};">🟢 ${t('income')}</button>
+          </div>
+
+          <p class="text-[10px] font-bold tracking-wider uppercase mb-2" style="color: var(--text-muted);">${isExp ? t('whichAccount') : t('toAccount')}</p>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            ${state.accounts.map(a => {
+              const sel = a.id === acc.id;
+              return `
+                <button type="button" data-acc="${a.id}" class="acc-chip px-3.5 py-2.5 rounded-2xl border text-left transition-all" style="background: ${sel ? 'var(--accent-soft)' : 'var(--surface)'}; border-color: ${sel ? 'var(--accent)' : 'var(--border)'}; color: var(--text);">
+                  <p class="text-xs font-bold">${a.icon} ${escHtml(accName(a.id))}</p>
+                  <p class="text-[10px]" style="color: var(--text-muted);">${fmtNum(a.balance)} UZS</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="card p-4 text-center mb-3" style="border-color: ${isExp ? 'rgba(239,68,68,0.4)' : 'rgba(16,185,129,0.4)'};">
+            <p class="text-4xl font-extrabold tracking-tight" style="color: ${isExp ? 'var(--red)' : 'var(--green)'};">${fmtNum(rawAmt)} <span class="text-base font-medium muted-in-card" style="color: var(--text-muted);">${t('currencyLabel')}</span></p>
+            <p class="text-xs mt-1.5 muted-in-card" style="color: var(--text-muted);">${acc.icon} ${escHtml(accName(acc.id))} ${t('balanceLabel')}: ${fmtNum(acc.balance)} ${t('currencyLabel')}</p>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3">
+            ${quickChips.map(v => {
+              const lbl = v >= 10000 ? '+' + (v / 1000) + ' ' + t('thousandWord') : '+' + fmtNum(v);
+              return `<button type="button" data-qval="${v}" class="qadd-chip surface-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">${lbl}</button>`;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            ${['1','2','3','4','5','6','7','8','9','000','0','back'].map(k => `
+              <button type="button" data-key="${k}" class="keypad-btn">${k === 'back' ? '⌫' : k}</button>
+            `).join('')}
+          </div>
+
+          <input id="txNoteInput" type="text" value="${escHtml(addDraft.note)}" placeholder="${t('notePlaceholder')}" class="w-full rounded-2xl px-4 py-3 text-sm mb-3 outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
+
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">${t('categoryLabel')} · ${t('optional')}</span>
+            <button id="manageCatsBtn" type="button" class="text-[11px] font-semibold" style="color: var(--accent);">✎ ${t('manageCats')}</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            ${filteredCats.map(c => {
+              const sel = c.id === addDraft.categoryId;
+              return `
+                <button type="button" data-cat="${c.id}" class="cat-chip rounded-2xl p-2.5 flex flex-col items-center gap-1 border" style="background: ${sel ? 'var(--accent-soft)' : 'var(--bg-elevated)'}; border-color: ${sel ? 'var(--accent)' : 'var(--border)'}; color: ${sel ? 'var(--text)' : (state.theme === 'obsidian' ? '#0F172A' : 'var(--text)')};">
+                  <span class="text-xl">${c.emoji}</span>
+                  <span class="text-[11px] font-semibold truncate max-w-full">${escHtml(catName(c.id))}</span>
+                </button>
+              `;
+            }).join('')}
+            <button id="addNewCatBtn" type="button" class="surface-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-dashed">
+              <span class="text-xl">➕</span>
+              <span class="text-[11px] font-semibold">${t('newCat')}</span>
+            </button>
+          </div>
+
+          <button id="saveTxBtn" type="button" class="w-full py-3.5 rounded-2xl text-sm font-bold text-white shadow-lg mb-2" style="background: ${isExp ? 'linear-gradient(135deg, #EF4444, #B91C1C)' : 'linear-gradient(135deg, #10B981, #059669)'};">${addDraft.editId ? t('updateBtn') : t('saveBtn')}</button>
+          ${addDraft.editId ? `<button id="cancelEditBtn" type="button" class="surface-btn w-full py-3 rounded-2xl text-sm font-semibold mb-4">${t('cancel')}</button>` : ''}
+        `;
+      }
+
+      // ========================
+      // RENDER: HISTORY
+      // ========================
+      function renderHistory() {
+        const months = Array.from(new Set(state.transactions.map(tx => getMonthKey(tx.date)))).sort().reverse();
+        const q = historyFilter.query.trim().toLowerCase();
+
+        const filtered = state.transactions.filter(tx => {
+          if (historyFilter.type !== 'all' && tx.type !== historyFilter.type) return false;
+          if (historyFilter.month !== 'all' && getMonthKey(tx.date) !== historyFilter.month) return false;
+          if (q) {
+            const hay = [tx.note || '', catName(tx.categoryId), accName(tx.accountId || tx.fromId || ''), String(tx.amount || '')].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const groups = {};
+        filtered.forEach(tx => {
+          const lbl = dayLabel(tx.date);
+          if (!groups[lbl]) groups[lbl] = [];
+          groups[lbl].push(tx);
+        });
+
+        return `
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xl font-bold">${t('historyTitle')}</h2>
+          </div>
+
+          <input id="histSearchInput" type="search" value="${escHtml(historyFilter.query)}" placeholder="🔍 ${t('searchPlaceholder')}" class="w-full rounded-2xl px-4 py-3 text-sm mb-3 outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-4">
+            ${[['all', t('all')], ['income', '🟢 ' + t('income')], ['expense', '🔴 ' + t('expense')]].map(([val, lbl]) => `
+              <button type="button" data-htype="${val}" class="htype-chip px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 border" style="background: ${historyFilter.type === val ? 'var(--accent)' : 'var(--surface)'}; color: ${historyFilter.type === val ? 'var(--accent-text)' : 'var(--text)'}; border-color: ${historyFilter.type === val ? 'var(--accent)' : 'var(--border)'};">${lbl}</button>
+            `).join('')}
+            <select id="histMonthSelect" class="px-3 py-1.5 rounded-full text-xs font-semibold outline-none border shrink-0" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+              <option value="all">${t('allMonths')}</option>
+              ${months.map(m => `<option value="${m}" ${historyFilter.month === m ? 'selected' : ''}>${monthLabel(m)}</option>`).join('')}
+            </select>
+          </div>
+
+          ${!filtered.length ? `
+            <div class="card p-10 flex flex-col items-center text-center">
+              <div class="text-4xl mb-3">🔍</div>
+              <p class="text-base font-bold">${t('noTxFound')}</p>
+              <p class="text-xs mt-1 max-w-[240px] muted-in-card" style="color: var(--text-muted);">${t('noTxSub')}</p>
+            </div>
+          ` : Object.entries(groups).map(([lbl, items]) => `
+            <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">${lbl}</p>
+            <div class="card p-2.5 space-y-2 mb-4">${renderTxRows(items)}</div>
+          `).join('')}
+        `;
+      }
+
+      // ========================
+      // RENDER: ANALYTICS (UPGRADED!)
+      // ========================
+      function renderAnalytics() {
+        const key = analyticsPeriod === 'this' ? currentMonthKey() : (analyticsPeriod === 'prev' ? prevMonthKey(1) : 'all');
+        const list = state.transactions.filter(tx => key === 'all' || getMonthKey(tx.date) === key);
+
+        let inc = 0;
+        let exp = 0;
+        const catTotals = {};
+        const biggestList = [];
+        list.forEach(tx => {
+          if (tx.type === 'income') inc += Number(tx.amount) || 0;
+          if (tx.type === 'expense') {
+            const v = Number(tx.amount) || 0;
+            exp += v;
+            catTotals[tx.categoryId] = (catTotals[tx.categoryId] || 0) + v;
+            biggestList.push(tx);
+          }
+        });
+        biggestList.sort((a, b) => b.amount - a.amount);
+        const topBiggest = biggestList.slice(0, 5);
+        const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+        const avgDaily = (() => {
+          if (key === 'all') return 0;
+          const [y, m] = key.split('-').map(Number);
+          const daysInMonth = new Date(y, m, 0).getDate();
+          return daysInMonth > 0 ? Math.round(exp / daysInMonth) : 0;
+        })();
+
+
+
+        return `
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xl font-bold">${t('analyticsTitle')}</h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 mb-4 p-1 rounded-2xl border" style="background: var(--surface); border-color: var(--border);">
+            ${[['this', t('thisMonth')], ['prev', t('prevMonth')], ['all', t('all')]].map(([id, lbl]) => `
+              <button type="button" data-ap="${id}" class="ap-btn py-2 rounded-xl text-xs font-bold" style="background: ${analyticsPeriod === id ? 'var(--accent)' : 'transparent'}; color: ${analyticsPeriod === id ? 'var(--accent-text)' : 'var(--text-muted)'};">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="card p-3">
+              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('income')}</p>
+              <p class="text-xs font-extrabold mt-1" style="color: var(--green);">+${state.hideBalance ? '•••' : fmtNum(inc)}</p>
+            </div>
+            <div class="card p-3">
+              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('expense')}</p>
+              <p class="text-xs font-extrabold mt-1" style="color: var(--red);">-${state.hideBalance ? '•••' : fmtNum(exp)}</p>
+            </div>
+            <div class="card p-3">
+              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('netBalance')}</p>
+              <p class="text-xs font-extrabold mt-1">${state.hideBalance ? '•••' : fmtNum(inc - exp)}</p>
+            </div>
+          </div>
+
+          <!-- 1. Daily Expense Chart -->
+          <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">📅 ${t('dailyExpense')}</p>
+          <div class="card p-3.5 mb-4">
+            <p class="text-[11px] muted-in-card mb-2" style="color: var(--text-muted);">${t('dailyAvg')}: <b>${fmtNum(avgDaily)} UZS</b></p>
+            <div class="relative h-48">
+              <canvas id="dailyExpenseChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 2. 3-Month Dynamics Chart -->
+          <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">📈 ${t('monthlyDynamics')}</p>
+          <div class="card p-3.5 mb-4">
+            <p class="text-[11px] muted-in-card mb-2" style="color: var(--text-muted);">${t('dynamicsLegend')}</p>
+            <div class="relative h-52">
+              <canvas id="monthlyDynChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 3. Category Doughnut & Breakdown -->
+          ${!sortedCats.length ? `
+            <div class="card p-8 text-center mb-4">
+              <div class="text-4xl mb-2">📊</div>
+              <p class="text-sm font-medium muted-in-card" style="color: var(--text-muted);">${t('noDataAnalytics')}</p>
+            </div>
+          ` : `
+            <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">🍩 ${t('byCategory')}</p>
+            <div class="card p-4 mb-4">
+              <div class="relative h-52 mb-3">
+                <canvas id="expenseChart"></canvas>
+              </div>
+              <div class="space-y-3">
+                ${sortedCats.map(([cid, val]) => {
+                  const cat = state.categories.find(c => c.id === cid) || { emoji: '📦', color: '#F5B942' };
+                  const pct = exp > 0 ? Math.round((val / exp) * 100) : 0;
+                  return `
+                    <div>
+                      <div class="flex items-center justify-between text-xs font-semibold mb-1">
+                        <span>${cat.emoji} ${escHtml(catName(cid))} <span class="muted-in-card" style="color: var(--text-muted);">(${pct}%)</span></span>
+                        <span>${fmtNum(val)} UZS</span>
+                      </div>
+                      <div class="h-1.5 rounded-full overflow-hidden surface-in-card" style="background: var(--surface);">
+                        <div class="h-full rounded-full" style="width: ${pct}%; background: ${cat.color || '#F5B942'};"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `}
+
+          <!-- 4. Biggest Individual Expenses -->
+          ${topBiggest.length ? `
+            <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">🏆 ${t('biggestExpenses')}</p>
+            <div class="card p-2.5 space-y-2 mb-4">
+              ${topBiggest.map((tx, idx) => {
+                const cat = state.categories.find(c => c.id === tx.categoryId) || { emoji: '💸' };
+                return `
+                  <button type="button" data-txid="${tx.id}" class="tx-row surface-in-card w-full flex items-center justify-between p-2.5 rounded-2xl text-left border" style="background: var(--surface); border-color: var(--border);">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0" style="background: var(--accent-soft); color: var(--accent);">${idx + 1}</span>
+                      <span class="text-lg shrink-0">${cat.emoji}</span>
+                      <div class="min-w-0">
+                        <p class="text-xs font-bold truncate">${escHtml(catName(tx.categoryId))}${tx.note ? ' · ' + escHtml(tx.note) : ''}</p>
+                        <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${dateShort(tx.date)}</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-extrabold shrink-0 ml-2" style="color: var(--red);">-${fmtNum(tx.amount)} UZS</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+
+
+        `;
+      }
+
+      function destroyCharts() {
+        if (chartDaily) { chartDaily.destroy(); chartDaily = null; }
+        if (chartMonthly) { chartMonthly.destroy(); chartMonthly = null; }
+        if (chartDoughnut) { chartDoughnut.destroy(); chartDoughnut = null; }
+      }
+
+      function mountAnalyticsCharts() {
+        destroyCharts();
+        if (typeof Chart === 'undefined') return;
+        const styles = getComputedStyle(document.documentElement);
+        const gridColor = styles.getPropertyValue('--chart-grid').trim() || 'rgba(255,255,255,0.08)';
+        const labelColor = styles.getPropertyValue('--chart-label').trim() || '#949CB0';
+
+        // 1. Daily Expense Bar + Average Dashed Line
+        const dailyCanvas = document.getElementById('dailyExpenseChart');
+        if (dailyCanvas) {
+          const targetKey = analyticsPeriod === 'prev' ? prevMonthKey(1) : currentMonthKey();
+          const [y, m] = targetKey.split('-').map(Number);
+          const daysInMonth = new Date(y, m, 0).getDate();
+          const dailyData = new Array(daysInMonth).fill(0);
+          state.transactions.forEach(tx => {
+            if (tx.type === 'expense' && getMonthKey(tx.date) === targetKey) {
+              const d = new Date(tx.date).getDate();
+              if (d >= 1 && d <= daysInMonth) dailyData[d - 1] += Number(tx.amount) || 0;
+            }
+          });
+          const totalExp = dailyData.reduce((a, b) => a + b, 0);
+          const avg = daysInMonth ? Math.round(totalExp / daysInMonth) : 0;
+          const labels = Array.from({ length: daysInMonth }, (_, i) => String(i + 1));
+
+          chartDaily = new Chart(dailyCanvas, {
+            data: {
+              labels,
+              datasets: [
+                {
+                  type: 'bar',
+                  label: t('expense'),
+                  data: dailyData,
+                  backgroundColor: '#EF4444',
+                  borderRadius: 4,
+                  maxBarThickness: 10
+                },
+                {
+                  type: 'line',
+                  label: t('dailyAvg'),
+                  data: new Array(daysInMonth).fill(avg),
+                  borderColor: labelColor,
+                  borderWidth: 1.5,
+                  borderDash: [4, 4],
+                  pointRadius: 0,
+                  fill: false
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: labelColor, maxTicksLimit: 8, font: { size: 10 } } },
+                y: {
+                  beginAtZero: true,
+                  grid: { color: gridColor },
+                  ticks: {
+                    color: labelColor,
+                    font: { size: 10 },
+                    callback: v => v >= 1000000 ? (v / 1000000).toFixed(1) + 'M' : (v >= 1000 ? Math.round(v / 1000) + 'k' : v)
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // 2. 3-Month Dynamics Combo Chart
+        const dynCanvas = document.getElementById('monthlyDynChart');
+        if (dynCanvas) {
+          const keys = [prevMonthKey(2), prevMonthKey(1), currentMonthKey()];
+          const labels = keys.map(k => I18N[state.lang].monthsShort[parseInt(k.split('-')[1], 10) - 1]);
+          const incArr = keys.map(k => state.transactions.filter(tx => tx.type === 'income' && getMonthKey(tx.date) === k).reduce((s, x) => s + (Number(x.amount) || 0), 0));
+          const expArr = keys.map(k => state.transactions.filter(tx => tx.type === 'expense' && getMonthKey(tx.date) === k).reduce((s, x) => s + (Number(x.amount) || 0), 0));
+          const netArr = keys.map((_, i) => incArr[i] - expArr[i]);
+
+          chartMonthly = new Chart(dynCanvas, {
+            data: {
+              labels,
+              datasets: [
+                { type: 'bar', label: t('income'), data: incArr, backgroundColor: '#10B981', borderRadius: 6, maxBarThickness: 22 },
+                { type: 'bar', label: t('expense'), data: expArr, backgroundColor: '#EF4444', borderRadius: 6, maxBarThickness: 22 },
+                { type: 'line', label: t('netResult'), data: netArr, borderColor: '#3B82F6', backgroundColor: '#3B82F6', borderWidth: 2.5, tension: 0.35, pointRadius: 4, fill: false }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: 'top', labels: { color: labelColor, boxWidth: 10, font: { size: 10 } } }
+              },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: labelColor, font: { size: 11 } } },
+                y: {
+                  grid: { color: gridColor },
+                  ticks: {
+                    color: labelColor,
+                    font: { size: 10 },
+                    callback: v => Math.abs(v) >= 1000000 ? (v / 1000000).toFixed(1) + 'M' : (Math.abs(v) >= 1000 ? Math.round(v / 1000) + 'k' : v)
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // 3. Doughnut
+        const doughCanvas = document.getElementById('expenseChart');
+        if (doughCanvas) {
+          const key = analyticsPeriod === 'this' ? currentMonthKey() : (analyticsPeriod === 'prev' ? prevMonthKey(1) : 'all');
+          const catTotals = {};
+          state.transactions.forEach(tx => {
+            if (tx.type === 'expense' && (key === 'all' || getMonthKey(tx.date) === key)) {
+              catTotals[tx.categoryId] = (catTotals[tx.categoryId] || 0) + (Number(tx.amount) || 0);
+            }
+          });
+          const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+          if (entries.length) {
+            chartDoughnut = new Chart(doughCanvas, {
+              type: 'doughnut',
+              data: {
+                labels: entries.map(([cid]) => catName(cid)),
+                datasets: [{
+                  data: entries.map(([, v]) => Math.round(v)),
+                  backgroundColor: entries.map(([cid], i) => {
+                    const cat = state.categories.find(c => c.id === cid);
+                    const fb = ['#F5B942','#EF4444','#10B981','#3B82F6','#8B5CF6','#06B6D4','#EC4899'];
+                    return (cat && cat.color) || fb[i % fb.length];
+                  }),
+                  borderWidth: 0
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '64%',
+                plugins: {
+                  legend: { position: 'bottom', labels: { color: labelColor, font: { size: 11 }, boxWidth: 10 } }
+                }
+              }
+            });
+          }
+        }
+      }
+
+      // ========================
+      // RENDER: PROFILE / MORE
+      // ========================
+      function renderMore() {
+        const name = displayUserName();
+        const initial = name.charAt(0).toUpperCase();
+        const activeDebts = state.debts.filter(d => !d.paid).length;
+        const total = getTotalBalance();
+        const photoUrl = tgUser && tgUser.photo_url ? tgUser.photo_url : '';
+
+        return `
+          <h2 class="text-xl font-bold mb-3">${t('profileTitle')}</h2>
+
+          <!-- Profile Card -->
+          <button id="moreEditName" type="button" class="card w-full p-4 mb-4 flex items-center gap-3.5 text-left">
+            ${photoUrl
+              ? `<img src="${escHtml(photoUrl)}" alt="Profile" class="w-12 h-12 rounded-full object-cover shrink-0 border" style="border-color: var(--accent);" />`
+              : `<span class="w-12 h-12 rounded-full flex items-center justify-center font-extrabold text-white text-xl shrink-0" style="background: linear-gradient(135deg, #F5B942, #EF4444);">${escHtml(initial)}</span>`}
+            <div class="min-w-0 flex-1">
+              <p class="text-base font-bold truncate">${escHtml(name)}</p>
+              <p class="text-xs muted-in-card" style="color: var(--text-muted);">@esabattbot · ${state.transactions.length} ${t('opsCount')}</p>
+            </div>
+            <span class="muted-in-card" style="color: var(--text-muted);">✎</span>
+          </button>
+
+          <!-- 4 Theme Selector right inside Profile -->
+          <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">🎨 ${t('themeTitle')}</p>
+          <div class="grid grid-cols-4 gap-2 mb-5">
+            ${[
+              ['graphite', '#0B0C10', '#F5B942'],
+              ['emerald', '#080E0C', '#10B981'],
+              ['obsidian', '#070709', '#E11D48'],
+              ['light', '#F3F5F9', '#161822']
+            ].map(([id, bg, dot]) => {
+              const active = state.theme === id;
+              return `
+                <button type="button" data-settheme="${id}" class="card p-2.5 flex flex-col items-center gap-1.5 border-2 transition-all" style="border-color: ${active ? 'var(--accent)' : 'var(--border)'};">
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center border" style="background: ${bg}; border-color: rgba(148,163,184,0.35);">
+                    <span class="w-3.5 h-3.5 rounded-full" style="background: ${dot};"></span>
+                  </span>
+                  <span class="text-[10px] font-bold">${t('themes')[id]}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Finance Grid -->
+          <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">💰 ${t('financeSection')}</p>
+          <div class="grid grid-cols-2 gap-2.5 mb-5">
+            <button type="button" data-more="accounts" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--accent-soft);">💳</span>
+              <p class="text-sm font-bold">${t('accountsTile')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">2 ${t('accountsSub')} ${fmtBalance(total)}</p>
+            </button>
+            <button type="button" data-more="transfer" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--green-soft);">⇄</span>
+              <p class="text-sm font-bold">${t('transfer')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${t('transferSub')}</p>
+            </button>
+            <button type="button" data-more="budget" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--red-soft);">🎯</span>
+              <p class="text-sm font-bold">${t('budgetTile')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${state.budgetMonthly > 0 ? fmtNum(state.budgetMonthly) + ' UZS' : t('budgetSub')}</p>
+            </button>
+            <button type="button" data-more="debts" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--blue-soft);">🤝</span>
+              <p class="text-sm font-bold">${t('debts')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${activeDebts ? activeDebts + ' ' + t('debtsActive') : t('debtsSub')}</p>
+            </button>
+            <button type="button" data-more="goals" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--amber-soft);">🏆</span>
+              <p class="text-sm font-bold">${t('goalsTile')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${state.goals.length ? state.goals.length + ' ' + t('goalsTile').toLowerCase() : t('goalsSub')}</p>
+            </button>
+            <button type="button" data-more="recurring" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--accent-soft);">🔁</span>
+              <p class="text-sm font-bold">${t('recurringTile')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${state.recurring.length ? state.recurring.length + ' ta' : t('recurringSub')}</p>
+            </button>
+          </div>
+
+          <!-- App Settings List (NO USD rate!) -->
+          <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">⚙️ ${t('appSection')}</p>
+          <div class="card divide-y overflow-hidden mb-5" style="border-color: var(--border);">
+            <div class="p-3.5 flex items-center justify-between" style="border-color: var(--border);">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🌐</span>
+                <span class="text-sm font-semibold">${t('language')}</span>
+              </div>
+              <div class="flex rounded-full p-0.5 text-xs font-bold surface-in-card" style="background: var(--surface);">
+                <button type="button" data-setlang="qq" class="px-3 py-1 rounded-full" style="background: ${state.lang === 'qq' ? 'var(--accent)' : 'transparent'}; color: ${state.lang === 'qq' ? 'var(--accent-text)' : 'var(--text-muted)'};">QQ</button>
+                <button type="button" data-setlang="uz" class="px-3 py-1 rounded-full" style="background: ${state.lang === 'uz' ? 'var(--accent)' : 'transparent'}; color: ${state.lang === 'uz' ? 'var(--accent-text)' : 'var(--text-muted)'};">UZ</button>
+              </div>
+            </div>
+
+            <button type="button" data-more="invite" class="w-full p-3.5 flex items-center justify-between text-left" style="border-color: var(--border);">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🎁</span>
+                <div>
+                  <p class="text-sm font-semibold">${t('inviteFriends')}</p>
+                  <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${t('inviteSub')}</p>
+                </div>
+              </div>
+              <span class="muted-in-card" style="color: var(--text-muted);">›</span>
+            </button>
+
+            <button type="button" data-more="clear" class="w-full p-3.5 flex items-center justify-between text-left" style="border-color: var(--border);">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🗑️</span>
+                <div>
+                  <p class="text-sm font-semibold" style="color: var(--red);">${t('clearData')}</p>
+                  <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${t('clearDataSub')}</p>
+                </div>
+              </div>
+              <span class="muted-in-card" style="color: var(--text-muted);">›</span>
+            </button>
+
+            <button type="button" data-more="about" class="w-full p-3.5 flex items-center justify-between text-left" style="border-color: var(--border);">
+              <div class="flex items-center gap-3">
+                <span class="text-lg">ℹ️</span>
+                <div>
+                  <p class="text-sm font-semibold">${t('about')}</p>
+                  <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${t('aboutSub')}</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold" style="color: var(--accent);">${APP_VERSION} ›</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // ========================
+      // MODALS
+      // ========================
+      function openAboutModal() {
+        openModal(`
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold">ℹ️ ${t('about')}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-2xl text-white" style="background: linear-gradient(135deg, #EF4444, #B91C1C);">E</div>
+            <div>
+              <p class="text-lg font-extrabold">Esabat</p>
+              <p class="text-xs muted-in-card" style="color: var(--text-muted);">@esabattbot · ${t('aboutVersion')}: <b>${APP_VERSION}</b></p>
+            </div>
+          </div>
+          <p class="text-sm mb-4 muted-in-card" style="color: var(--text-muted);">${t('aboutDesc')}</p>
+          <div class="p-3.5 rounded-2xl border mb-4 surface-in-card" style="background: var(--surface); border-color: var(--border);">
+            <p class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">${t('aboutContact')}</p>
+            <a href="https://t.me/kannaza1ov" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold" style="color: var(--accent);">✈️ @kannaza1ov</a>
+          </div>
+          <button id="mClose2" type="button" class="w-full py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('close')}</button>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.getElementById('mClose2').onclick = closeModal;
+      }
+
+      function openEditNameModal() {
+        openModal(`
+          <h3 class="text-lg font-bold mb-3">${t('editName')}</h3>
+          <input id="nameModalInput" type="text" value="${escHtml(displayUserName())}" class="modal-input w-full rounded-2xl px-4 py-3 text-sm mb-4 outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
+          <div class="flex gap-2">
+            <button id="mCancel" type="button" class="surface-btn flex-1 py-3 rounded-2xl text-sm font-semibold">${t('cancel')}</button>
+            <button id="mSaveName" type="button" class="flex-1 py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveName')}</button>
+          </div>
+        `);
+        document.getElementById('mCancel').onclick = closeModal;
+        document.getElementById('mSaveName').onclick = () => {
+          const val = document.getElementById('nameModalInput').value.trim();
+          if (val) { state.userName = val; saveState(); renderAll(); }
+          closeModal();
+        };
+      }
+
+      function openTxDetailModal(txId) {
+        const tx = state.transactions.find(x => x.id === txId);
+        if (!tx) return;
+        const isTransfer = tx.type === 'transfer';
+        const isExp = tx.type === 'expense';
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold">${isTransfer ? t('transfer') : escHtml(catName(tx.categoryId))}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          <p class="text-2xl font-extrabold mb-3" style="color: ${isTransfer ? 'var(--accent)' : (isExp ? 'var(--red)' : 'var(--green)')};">
+            ${isTransfer ? fmtNum(tx.amount) + ' UZS' : (isExp ? '-' : '+') + fmtNum(tx.amount) + ' UZS'}
+          </p>
+          <div class="space-y-1.5 text-sm mb-5 muted-in-card" style="color: var(--text-muted);">
+            <p>${isTransfer ? accName(tx.fromId) + ' → ' + accName(tx.toId) : accName(tx.accountId)}</p>
+            <p>${dateShort(tx.date)}</p>
+            ${tx.note ? `<p class="font-semibold" style="color: inherit;">${escHtml(tx.note)}</p>` : ''}
+          </div>
+          <div class="flex gap-2">
+            ${!isTransfer ? `<button id="mEditTx" type="button" class="flex-1 py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">✎ ${t('edit')}</button>` : ''}
+            <button id="mDelTx" type="button" class="flex-1 py-3 rounded-2xl text-sm font-bold text-white" style="background: var(--red);">${t('delete')}</button>
+          </div>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.getElementById('mDelTx').onclick = () => deleteTransaction(txId);
+        const editBtn = document.getElementById('mEditTx');
+        if (editBtn) {
+          editBtn.onclick = () => {
+            addDraft = {
+              editId: tx.id,
+              type: tx.type,
+              accountId: tx.accountId,
+              amountStr: String(tx.amount),
+              categoryId: tx.categoryId,
+              note: tx.note || ''
+            };
+            closeModal();
+            activeTab = 'add';
+            renderAll();
+          };
+        }
+      }
+
+      function openTransferModal() {
+        openModal(`
+          <h3 class="text-lg font-bold mb-3">⇄ ${t('transfer')}</h3>
+          <label class="text-xs font-semibold block mb-1 muted-in-card" style="color: var(--text-muted);">${t('whichAccount')}</label>
+          <select id="trFrom" class="modal-input w-full rounded-2xl px-3.5 py-2.5 text-sm mb-3 border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+            ${state.accounts.map(a => `<option value="${a.id}">${a.icon} ${escHtml(accName(a.id))} (${fmtNum(a.balance)} UZS)</option>`).join('')}
+          </select>
+          <label class="text-xs font-semibold block mb-1 muted-in-card" style="color: var(--text-muted);">${t('toAccount')}</label>
+          <select id="trTo" class="modal-input w-full rounded-2xl px-3.5 py-2.5 text-sm mb-3 border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+            ${state.accounts.map((a, idx) => `<option value="${a.id}" ${idx === 1 ? 'selected' : ''}>${a.icon} ${escHtml(accName(a.id))} (${fmtNum(a.balance)} UZS)</option>`).join('')}
+          </select>
+          <input id="trAmount" type="number" inputmode="numeric" placeholder="Summa" class="modal-input w-full rounded-2xl px-4 py-3 text-sm mb-3 border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+          <input id="trNote" type="text" placeholder="${t('notePlaceholder')}" class="modal-input w-full rounded-2xl px-4 py-3 text-sm mb-4 border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+          <div class="flex gap-2">
+            <button id="mCancel" type="button" class="surface-btn flex-1 py-3 rounded-2xl text-sm font-semibold">${t('cancel')}</button>
+            <button id="mDoTr" type="button" class="flex-1 py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveBtn')}</button>
+          </div>
+        `);
+        document.getElementById('mCancel').onclick = closeModal;
+        document.getElementById('mDoTr').onclick = () => {
+          const fromId = document.getElementById('trFrom').value;
+          const toId = document.getElementById('trTo').value;
+          const amt = Number(document.getElementById('trAmount').value);
+          const note = document.getElementById('trNote').value.trim();
+          if (fromId === toId || !amt || amt <= 0) { showToast(t('enterAmount')); return; }
+          const fromAcc = state.accounts.find(a => a.id === fromId);
+          const toAcc = state.accounts.find(a => a.id === toId);
+          fromAcc.balance -= amt;
+          toAcc.balance += amt;
+          state.transactions.unshift({
+            id: 'tx_' + Date.now(),
+            type: 'transfer',
+            fromId, toId,
+            amount: amt,
+            note,
+            date: new Date().toISOString()
+          });
+          saveState();
+          showToast(t('transferSuccess'));
+          closeModal();
+          renderAll();
+        };
+      }
+
+      function openAccountsModal() {
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold">💳 ${t('accountsTile')}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          <div class="space-y-3 mb-4">
+            ${state.accounts.map(a => `
+              <div class="p-3 rounded-2xl border flex items-center justify-between gap-2 surface-in-card" style="background: var(--surface); border-color: var(--border);">
+                <span class="text-sm font-bold">${a.icon} ${escHtml(accName(a.id))}</span>
+                <input type="number" inputmode="numeric" data-editacc="${a.id}" value="${a.balance}" class="w-32 rounded-xl px-3 py-1.5 text-sm font-bold text-right border outline-none" style="background: var(--bg-elevated); color: ${state.theme === 'obsidian' ? '#0F172A' : 'var(--text)'}; border-color: var(--border);" />
+              </div>
+            `).join('')}
+          </div>
+          <button id="mSaveAccs" type="button" class="w-full py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveBtn')}</button>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.getElementById('mSaveAccs').onclick = () => {
+          document.querySelectorAll('[data-editacc]').forEach(inp => {
+            const acc = state.accounts.find(a => a.id === inp.dataset.editacc);
+            if (acc) acc.balance = Number(inp.value) || 0;
+          });
+          saveState();
+          showToast(t('saveOk'));
+          closeModal();
+          renderAll();
+        };
+      }
+
+      function openBudgetModal() {
+        const curMonth = currentMonthKey();
+        const spent = state.transactions.filter(tx => tx.type === 'expense' && getMonthKey(tx.date) === curMonth).reduce((s, tx) => s + (Number(tx.amount) || 0), 0);
+        const pct = state.budgetMonthly > 0 ? Math.min(100, Math.round((spent / state.budgetMonthly) * 100)) : 0;
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold">🎯 ${t('budgetTile')}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          ${state.budgetMonthly > 0 ? `
+            <div class="p-3.5 rounded-2xl mb-4 surface-in-card" style="background: var(--surface);">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>${fmtNum(spent)} ${t('budgetUsed')}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="h-2.5 rounded-full overflow-hidden mb-1.5" style="background: var(--bg);">
+                <div class="h-full rounded-full" style="width: ${pct}%; background: ${spent > state.budgetMonthly ? 'var(--red)' : 'var(--green)'};"></div>
+              </div>
+              <p class="text-xs" style="color: ${spent > state.budgetMonthly ? 'var(--red)' : 'var(--text-muted)'};">
+                ${spent > state.budgetMonthly ? fmtNum(spent - state.budgetMonthly) + ' UZS ' + t('budgetOver') : fmtNum(state.budgetMonthly - spent) + ' UZS ' + t('budgetLeft')}
+              </p>
+            </div>
+          ` : ''}
+          <label class="text-xs font-semibold block mb-1 muted-in-card" style="color: var(--text-muted);">${t('budgetLimit')}</label>
+          <input id="budgetInput" type="number" inputmode="numeric" value="${state.budgetMonthly || ''}" placeholder="3000000" class="modal-input w-full rounded-2xl px-4 py-3 text-sm mb-4 border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+          <button id="mSaveBudget" type="button" class="w-full py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveBtn')}</button>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.getElementById('mSaveBudget').onclick = () => {
+          state.budgetMonthly = Math.max(0, Number(document.getElementById('budgetInput').value) || 0);
+          saveState();
+          showToast(t('saveOk'));
+          closeModal();
+          renderAll();
+        };
+      }
+
+      function openDebtsModal() {
+        const giveTotal = state.debts.filter(d => !d.paid && d.type === 'give').reduce((s, d) => s + Number(d.amount), 0);
+        const takeTotal = state.debts.filter(d => !d.paid && d.type === 'take').reduce((s, d) => s + Number(d.amount), 0);
+
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold">🤝 ${t('debts')}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <div class="p-2.5 rounded-2xl surface-in-card" style="background: var(--surface);">
+              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('debtGive')}</p>
+              <p class="text-sm font-extrabold" style="color: var(--green);">${fmtNum(giveTotal)} UZS</p>
+            </div>
+            <div class="p-2.5 rounded-2xl surface-in-card" style="background: var(--surface);">
+              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('debtTake')}</p>
+              <p class="text-sm font-extrabold" style="color: var(--red);">${fmtNum(takeTotal)} UZS</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-2.5">
+            <select id="debtType" class="modal-input rounded-2xl px-3 py-2.5 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+              <option value="give">${t('debtGive')}</option>
+              <option value="take">${t('debtTake')}</option>
+            </select>
+            <input id="debtAmt" type="number" inputmode="numeric" placeholder="Summa" class="modal-input rounded-2xl px-3 py-2.5 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+          </div>
+          <div class="flex gap-2 mb-4">
+            <input id="debtPerson" type="text" placeholder="${t('debtPerson')}" class="modal-input flex-1 rounded-2xl px-3.5 py-2.5 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+            <button id="addDebtBtn" type="button" class="px-4 py-2.5 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">+</button>
+          </div>
+          <div class="space-y-2">
+            ${!state.debts.length ? `<p class="text-xs text-center py-4 muted-in-card" style="color: var(--text-muted);">${t('debtEmpty')}</p>` : state.debts.map(d => `
+              <div class="p-3 rounded-2xl flex items-center justify-between gap-2 surface-in-card ${d.paid ? 'opacity-50' : ''}" style="background: var(--surface);">
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold truncate">${escHtml(d.person)}</p>
+                  <p class="text-[11px]" style="color: ${d.type === 'give' ? 'var(--green)' : 'var(--red)'};">${d.type === 'give' ? t('debtGive') : t('debtTake')} · ${fmtNum(d.amount)} UZS</p>
+                </div>
+                <div class="flex gap-1.5 shrink-0">
+                  ${!d.paid ? `<button type="button" data-debtpay="${d.id}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-white" style="background: var(--green);">${t('debtPaid')}</button>` : ''}
+                  <button type="button" data-debtdel="${d.id}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold" style="background: var(--red-soft); color: var(--red);">✕</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.getElementById('addDebtBtn').onclick = () => {
+          const person = document.getElementById('debtPerson').value.trim();
+          const amount = Number(document.getElementById('debtAmt').value);
+          const type = document.getElementById('debtType').value;
+          if (!person || !amount || amount <= 0) { showToast(t('enterAmount')); return; }
+          state.debts.unshift({ id: 'd_' + Date.now(), person, amount, type, paid: false });
+          saveState(); openDebtsModal(); renderAll();
+        };
+        document.querySelectorAll('[data-debtpay]').forEach(b => {
+          b.onclick = () => {
+            const d = state.debts.find(x => x.id === b.dataset.debtpay);
+            if (d) d.paid = true;
+            saveState(); openDebtsModal(); renderAll();
+          };
+        });
+        document.querySelectorAll('[data-debtdel]').forEach(b => {
+          b.onclick = () => {
+            state.debts = state.debts.filter(x => x.id !== b.dataset.debtdel);
+            saveState(); openDebtsModal(); renderAll();
+          };
+        });
+      }
+
+      function openGoalsModal() {
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold">🏆 ${t('goalsTile')}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <input id="goalName" type="text" placeholder="${t('goalName')}" class="modal-input rounded-2xl px-3 py-2.5 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+            <input id="goalTarget" type="number" inputmode="numeric" placeholder="${t('goalTarget')}" class="modal-input rounded-2xl px-3 py-2.5 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+          </div>
+          <button id="addGoalBtn" type="button" class="w-full py-2.5 rounded-2xl text-sm font-bold mb-4" style="background: var(--accent); color: var(--accent-text);">${t('addBtn')}</button>
+          <div class="space-y-3">
+            ${state.goals.map(g => {
+              const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
+              return `
+                <div class="p-3.5 rounded-2xl surface-in-card" style="background: var(--surface);">
+                  <div class="flex justify-between text-sm font-bold mb-1"><span>${escHtml(g.name)}</span><span>${pct}%</span></div>
+                  <div class="h-2 rounded-full overflow-hidden mb-2" style="background: var(--bg);">
+                    <div class="h-full rounded-full" style="width: ${pct}%; background: var(--accent);"></div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] muted-in-card" style="color: var(--text-muted);">${fmtNum(g.saved)} / ${fmtNum(g.target)} UZS</span>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-gadd="${g.id}" class="px-2.5 py-1 rounded-xl text-[11px] font-bold text-white" style="background: var(--green);">+100 000</button>
+                      <button type="button" data-gdel="${g.id}" class="px-2 py-1 rounded-xl text-[11px]" style="background: var(--red-soft); color: var(--red);">✕</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.getElementById('addGoalBtn').onclick = () => {
+          const name = document.getElementById('goalName').value.trim();
+          const target = Number(document.getElementById('goalTarget').value);
+          if (!name || !target || target <= 0) { showToast(t('enterAmount')); return; }
+          state.goals.unshift({ id: 'g_' + Date.now(), name, target, saved: 0 });
+          saveState(); openGoalsModal(); renderAll();
+        };
+        document.querySelectorAll('[data-gadd]').forEach(b => {
+          b.onclick = () => {
+            const g = state.goals.find(x => x.id === b.dataset.gadd);
+            if (g) g.saved += 100000;
+            saveState(); openGoalsModal(); renderAll();
+          };
+        });
+        document.querySelectorAll('[data-gdel]').forEach(b => {
+          b.onclick = () => {
+            state.goals = state.goals.filter(x => x.id !== b.dataset.gdel);
+            saveState(); openGoalsModal(); renderAll();
+          };
+        });
+      }
+
+      function openRecurringModal() {
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold">🔁 ${t('recurringTile')}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <input id="recName" type="text" placeholder="${t('recNamePlaceholder')}" class="modal-input rounded-2xl px-3 py-2.5 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+            <input id="recAmt" type="number" inputmode="numeric" placeholder="Summa" class="modal-input rounded-2xl px-3 py-2.5 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+          </div>
+          <button id="addRecBtn" type="button" class="w-full py-2.5 rounded-2xl text-sm font-bold mb-4" style="background: var(--accent); color: var(--accent-text);">${t('addBtn')}</button>
+          <div class="space-y-2">
+            ${!state.recurring.length ? `<p class="text-xs text-center py-4 muted-in-card" style="color: var(--text-muted);">${t('recEmpty')}</p>` : state.recurring.map(r => `
+              <div class="p-3 rounded-2xl flex items-center justify-between gap-2 surface-in-card" style="background: var(--surface);">
+                <div>
+                  <p class="text-sm font-bold">${escHtml(r.name)}</p>
+                  <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${fmtNum(r.amount)} UZS</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" data-recpay="${r.id}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold" style="background: var(--accent); color: var(--accent-text);">${t('payBtn')}</button>
+                  <button type="button" data-recdel="${r.id}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold" style="background: var(--red-soft); color: var(--red);">✕</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.getElementById('addRecBtn').onclick = () => {
+          const name = document.getElementById('recName').value.trim();
+          const amount = Number(document.getElementById('recAmt').value);
+          if (!name || !amount || amount <= 0) { showToast(t('enterAmount')); return; }
+          state.recurring.unshift({ id: 'r_' + Date.now(), name, amount, categoryId: 'utility' });
+          saveState(); openRecurringModal(); renderAll();
+        };
+        document.querySelectorAll('[data-recpay]').forEach(b => {
+          b.onclick = () => {
+            const r = state.recurring.find(x => x.id === b.dataset.recpay);
+            if (!r) return;
+            recordTransaction('expense', 'cash', r.amount, r.categoryId || 'utility', r.name);
+            showToast(t('saveOk'));
+            closeModal(); renderAll();
+          };
+        });
+        document.querySelectorAll('[data-recdel]').forEach(b => {
+          b.onclick = () => {
+            state.recurring = state.recurring.filter(x => x.id !== b.dataset.recdel);
+            saveState(); openRecurringModal(); renderAll();
+          };
+        });
+      }
+
+      function openManageCatsModal() {
+        const custom = state.categories.filter(c => !c.builtin);
+        openModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold">✎ ${t('manageCats')}</h3>
+            <button id="mClose" type="button" class="surface-btn w-8 h-8 rounded-full flex items-center justify-center">✕</button>
+          </div>
+          <div class="space-y-2 mb-4">
+            ${!custom.length ? `<p class="text-xs text-center py-4 muted-in-card" style="color: var(--text-muted);">${t('customCatsEmpty')}</p>` : custom.map(c => `
+              <div class="p-2.5 rounded-2xl flex items-center gap-2 surface-in-card" style="background: var(--surface);">
+                <input type="text" data-cemo="${c.id}" value="${escHtml(c.emoji)}" class="w-11 text-center rounded-xl py-1.5 text-base border outline-none" style="background: var(--bg-elevated); border-color: var(--border); color: ${state.theme === 'obsidian' ? '#0F172A' : 'var(--text)'};" />
+                <input type="text" data-cname="${c.id}" value="${escHtml(c.name || '')}" class="flex-1 rounded-xl px-2.5 py-1.5 text-sm border outline-none" style="background: var(--bg-elevated); border-color: var(--border); color: ${state.theme === 'obsidian' ? '#0F172A' : 'var(--text)'};" />
+                <button type="button" data-cdel="${c.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold" style="background: var(--red-soft); color: var(--red);">✕</button>
+              </div>
+            `).join('')}
+          </div>
+          ${custom.length ? `<button id="saveCatsBtn" type="button" class="w-full py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveBtn')}</button>` : ''}
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+        document.querySelectorAll('[data-cdel]').forEach(b => {
+          b.onclick = () => {
+            state.categories = state.categories.filter(c => c.id !== b.dataset.cdel);
+            saveState(); openManageCatsModal(); renderAll();
+          };
+        });
+        const sb = document.getElementById('saveCatsBtn');
+        if (sb) {
+          sb.onclick = () => {
+            custom.forEach(c => {
+              const eInp = document.querySelector(`[data-cemo="${c.id}"]`);
+              const nInp = document.querySelector(`[data-cname="${c.id}"]`);
+              if (eInp && eInp.value.trim()) c.emoji = eInp.value.trim();
+              if (nInp && nInp.value.trim()) c.name = nInp.value.trim();
+            });
+            saveState(); showToast(t('saveOk')); closeModal(); renderAll();
+          };
+        }
+      }
+
+      function openNewCatModal() {
+        openModal(`
+          <h3 class="text-lg font-bold mb-3">➕ ${t('newCat')}</h3>
+          <div class="flex gap-2 mb-4">
+            <input id="newCatEmoji" type="text" value="⭐" class="modal-input w-16 text-center rounded-2xl px-2 py-3 text-xl border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+            <input id="newCatName" type="text" placeholder="${t('catName')}" class="modal-input flex-1 rounded-2xl px-4 py-3 text-sm border outline-none" style="background: var(--surface); color: var(--text); border-color: var(--border);" />
+          </div>
+          <div class="flex gap-2">
+            <button id="mCancel" type="button" class="surface-btn flex-1 py-3 rounded-2xl text-sm font-semibold">${t('cancel')}</button>
+            <button id="mSaveCat" type="button" class="flex-1 py-3 rounded-2xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveBtn')}</button>
+          </div>
+        `);
+        document.getElementById('mCancel').onclick = closeModal;
+        document.getElementById('mSaveCat').onclick = () => {
+          const emoji = document.getElementById('newCatEmoji').value.trim() || '⭐';
+          const name = document.getElementById('newCatName').value.trim();
+          if (!name) return;
+          const id = 'c_' + Date.now();
+          state.categories.push({ id, type: addDraft.type, emoji, name, builtin: false, color: '#F5B942' });
+          addDraft.categoryId = id;
+          saveState(); closeModal(); renderAll();
+        };
+      }
+
+
+
+      function openClearModal() {
+        openModal(`
+          <h3 class="text-lg font-bold mb-2">${t('confirmClearTitle')}</h3>
+          <p class="text-xs mb-4 muted-in-card" style="color: var(--text-muted);">${t('confirmClearSub')}</p>
+          <div class="flex gap-2">
+            <button id="mCancel" type="button" class="surface-btn flex-1 py-3 rounded-2xl text-sm font-semibold">${t('cancel')}</button>
+            <button id="mDoClear" type="button" class="flex-1 py-3 rounded-2xl text-sm font-bold text-white" style="background: var(--red);">${t('delete')}</button>
+          </div>
+        `);
+        document.getElementById('mCancel').onclick = closeModal;
+        document.getElementById('mDoClear').onclick = () => {
+          const keepLang = state.lang;
+          const keepTheme = state.theme;
+          const keepName = state.userName;
+          state = defaultState();
+          state.lang = keepLang;
+          state.theme = keepTheme;
+          state.userName = keepName;
+          saveState(); showToast(t('deletedOk')); closeModal(); renderAll();
+        };
+      }
+
+      function copyBotLink() {
+        const link = 'https://t.me/esabattbot';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(() => showToast(t('copied'))).catch(() => fallbackCopy(link));
+        } else {
+          fallbackCopy(link);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(t('copied'));
+      }
+
+      // ========================
+      // BIND EVENTS
+      // ========================
+      function bindEvents() {
+        document.querySelectorAll('.tx-row').forEach(row => {
+          row.addEventListener('click', () => {
+            haptic(); openTxDetailModal(row.dataset.txid);
+          });
+        });
+
+        if (activeTab === 'home') {
+          const eye = document.getElementById('toggleEyeBtn');
+          if (eye) eye.onclick = () => { haptic(); state.hideBalance = !state.hideBalance; saveState(); renderAll(); };
+
+          document.querySelectorAll('[data-quick]').forEach(btn => {
+            btn.onclick = () => {
+              haptic();
+              const q = btn.dataset.quick;
+              if (q === 'expense' || q === 'income') {
+                addDraft.editId = null;
+                addDraft.type = q;
+                activeTab = 'add';
+                renderAll();
+              } else if (q === 'transfer') openTransferModal();
+              else if (q === 'debts') openDebtsModal();
+            };
+          });
+
+          document.querySelectorAll('[data-payrec]').forEach(btn => {
+            btn.onclick = () => {
+              haptic();
+              const r = state.recurring.find(x => x.id === btn.dataset.payrec);
+              if (!r) return;
+              recordTransaction('expense', 'cash', r.amount, r.categoryId || 'utility', r.name);
+              showToast(t('saveOk'));
+              renderAll();
+            };
+          });
+
+          const ma = document.getElementById('manageAccBtn');
+          if (ma) ma.onclick = openAccountsModal;
+          const ha = document.getElementById('homeAnalyticsBtn');
+          if (ha) ha.onclick = () => { activeTab = 'analytics'; renderAll(); };
+          const hh = document.getElementById('homeHistoryBtn');
+          if (hh) hh.onclick = () => { activeTab = 'history'; renderAll(); };
+          const ea = document.getElementById('emptyAddBtn');
+          if (ea) ea.onclick = () => { addDraft.editId = null; activeTab = 'add'; renderAll(); };
+        }
+
+        if (activeTab === 'add') {
+          document.getElementById('addTransferBtn').onclick = openTransferModal;
+          document.getElementById('typeExpBtn').onclick = () => { addDraft.type = 'expense'; renderAll(); };
+          document.getElementById('typeIncBtn').onclick = () => { addDraft.type = 'income'; renderAll(); };
+          document.querySelectorAll('.acc-chip').forEach(btn => {
+            btn.onclick = () => { haptic(); addDraft.accountId = btn.dataset.acc; renderAll(); };
+          });
+          document.querySelectorAll('.qadd-chip').forEach(btn => {
+            btn.onclick = () => { haptic(); addDraft.amountStr = String((Number(addDraft.amountStr) || 0) + Number(btn.dataset.qval)); renderAll(); };
+          });
+          document.querySelectorAll('.keypad-btn').forEach(btn => {
+            btn.onclick = () => {
+              haptic();
+              const k = btn.dataset.key;
+              if (k === 'back') addDraft.amountStr = addDraft.amountStr.length > 1 ? addDraft.amountStr.slice(0, -1) : '0';
+              else {
+                const next = addDraft.amountStr === '0' ? k : addDraft.amountStr + k;
+                if (next.length <= 11) addDraft.amountStr = next;
+              }
+              renderAll();
+            };
+          });
+          const noteInp = document.getElementById('txNoteInput');
+          if (noteInp) noteInp.oninput = () => { addDraft.note = noteInp.value; };
+          document.querySelectorAll('.cat-chip').forEach(btn => {
+            btn.onclick = () => { haptic(); addDraft.categoryId = btn.dataset.cat; renderAll(); };
+          });
+          document.getElementById('addNewCatBtn').onclick = openNewCatModal;
+          document.getElementById('manageCatsBtn').onclick = openManageCatsModal;
+
+          const cancelEdit = document.getElementById('cancelEditBtn');
+          if (cancelEdit) cancelEdit.onclick = () => {
+            addDraft.editId = null; addDraft.amountStr = '0'; addDraft.note = '';
+            activeTab = 'home'; renderAll();
+          };
+
+          document.getElementById('saveTxBtn').onclick = () => {
+            const amt = Number(addDraft.amountStr);
+            if (!amt || amt <= 0) { showToast(t('enterAmount')); return; }
+            if (addDraft.editId) {
+              updateTransaction(addDraft.editId, addDraft.type, addDraft.accountId, amt, addDraft.categoryId, addDraft.note);
+              addDraft.editId = null;
+              showToast(t('updateOk'));
+            } else {
+              recordTransaction(addDraft.type, addDraft.accountId, amt, addDraft.categoryId, addDraft.note);
+              showToast(t('saveOk'));
+            }
+            addDraft.amountStr = '0';
+            addDraft.note = '';
+            activeTab = 'home';
+            renderAll();
+          };
+        }
+
+        if (activeTab === 'history') {
+          const inp = document.getElementById('histSearchInput');
+          inp.oninput = () => {
+            historyFilter.query = inp.value;
+            renderAll();
+            const again = document.getElementById('histSearchInput');
+            if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+          };
+          document.querySelectorAll('.htype-chip').forEach(btn => {
+            btn.onclick = () => { historyFilter.type = btn.dataset.htype; renderAll(); };
+          });
+          document.getElementById('histMonthSelect').onchange = (e) => {
+            historyFilter.month = e.target.value; renderAll();
+          };
+        }
+
+        if (activeTab === 'analytics') {
+          document.querySelectorAll('.ap-btn').forEach(btn => {
+            btn.onclick = () => { analyticsPeriod = btn.dataset.ap; renderAll(); };
+          });
+          mountAnalyticsCharts();
+        }
+
+        if (activeTab === 'more') {
+          document.getElementById('moreEditName').onclick = openEditNameModal;
+          document.querySelectorAll('[data-settheme]').forEach(btn => {
+            btn.onclick = () => { haptic(); state.theme = btn.dataset.settheme; saveState(); renderAll(); };
+          });
+          document.querySelectorAll('[data-setlang]').forEach(btn => {
+            btn.onclick = () => { haptic(); state.lang = btn.dataset.setlang; saveState(); renderAll(); };
+          });
+          document.querySelectorAll('[data-more]').forEach(btn => {
+            btn.onclick = () => {
+              const m = btn.dataset.more;
+              if (m === 'accounts') openAccountsModal();
+              else if (m === 'transfer') openTransferModal();
+              else if (m === 'budget') openBudgetModal();
+              else if (m === 'debts') openDebtsModal();
+              else if (m === 'goals') openGoalsModal();
+              else if (m === 'recurring') openRecurringModal();
+              else if (m === 'invite') copyBotLink();
+              else if (m === 'clear') openClearModal();
+              else if (m === 'about') openAboutModal();
+            };
+          });
+        }
+      }
+
+      function renderAll() {
+        applyTheme();
+        updateLangButtons();
+        renderDock();
+        if (activeTab !== 'analytics') destroyCharts();
+        const main = document.getElementById('mainContent');
+        if (activeTab === 'home') main.innerHTML = renderHome();
+        else if (activeTab === 'add') main.innerHTML = renderAdd();
+        else if (activeTab === 'history') main.innerHTML = renderHistory();
+        else if (activeTab === 'analytics') main.innerHTML = renderAnalytics();
+        else if (activeTab === 'more') main.innerHTML = renderMore();
+        bindEvents();
+      }
+
+      // Splash screen init
+      function initSplash() {
+        document.getElementById('splashTagline').textContent = t('splashTagline');
+        document.getElementById('splashSub').textContent = t('splashSub');
+        document.getElementById('splashTap').textContent = t('splashTap');
+
+        const pWrap = document.getElementById('splashParticles');
+        let pHtml = '';
+        for (let i = 0; i < 16; i++) {
+          const left = Math.round(Math.random() * 100);
+          const top = Math.round(15 + Math.random() * 75);
+          const size = Math.round(2 + Math.random() * 4);
+          const dur = (2.8 + Math.random() * 2.5).toFixed(2);
+          const del = (Math.random() * 2).toFixed(2);
+          const color = i % 2 === 0 ? '#F5B942' : '#EF4444';
+          pHtml += `<span class="splash-particle" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;background:${color};animation-duration:${dur}s;animation-delay:${del}s;"></span>`;
+        }
+        pWrap.innerHTML = pHtml;
+
+        const splash = document.getElementById('splashScreen');
+        const hideSplash = () => splash.classList.add('hide');
+        splash.addEventListener('click', hideSplash);
+        setTimeout(hideSplash, 2200);
+      }
+
+      renderAll();
+      initSplash();
+    })();
+  </script>
+</body>
+</html>

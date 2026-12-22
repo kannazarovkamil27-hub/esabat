@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Esabat — @esabattbot</title>
+  <title>Esapshi — @esabattbot</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     /* ===========================
-       4 ORIGINAL ESABAT THEMES
+       4 ORIGINAL ESAPSHI THEMES
        =========================== */
     :root,
     html[data-theme="graphite"] {
@@ -132,8 +132,7 @@
       --chart-label: #475569;
     }
 
-    html[data-theme="obsidian"] .card,
-    html[data-theme="obsidian"] .keypad-btn {
+    html[data-theme="obsidian"] .card {
       color: #0F172A;
       border-color: rgba(15, 23, 42, 0.08);
     }
@@ -156,6 +155,72 @@
       background-color: #EEF2F7 !important;
       color: #0F172A !important;
       border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    html[data-theme="midnight"] {
+      --bg: #070D19;
+      --bg-elevated: #0F1A2E;
+      --surface: rgba(56, 189, 248, 0.08);
+      --border: rgba(56, 189, 248, 0.16);
+      --text: #F0F9FF;
+      --text-muted: #93B4D4;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-text: #06131F;
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #FB7185;
+      --red-soft: rgba(251, 113, 133, 0.16);
+      --blue: #38BDF8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --amber: #F5B942;
+      --amber-soft: rgba(245, 185, 66, 0.16);
+      --dock-bg: rgba(10, 18, 34, 0.88);
+      --pill-active: linear-gradient(135deg, rgba(56, 189, 248, 0.30), rgba(14, 165, 233, 0.16));
+      --pill-active-border: rgba(56, 189, 248, 0.50);
+      --hero-bg: linear-gradient(145deg, #0E1F3A 0%, #091326 100%);
+      --hero-border: rgba(56, 189, 248, 0.28);
+      --acc-cash: linear-gradient(135deg, #10243F 0%, #0A1729 100%);
+      --acc-cash-border: rgba(56, 189, 248, 0.24);
+      --acc-card: linear-gradient(135deg, #163052 0%, #0B192E 100%);
+      --acc-card-border: rgba(56, 189, 248, 0.30);
+      --acc-text: #F0F9FF;
+      --acc-muted: rgba(240, 249, 255, 0.65);
+      --chart-grid: rgba(148, 197, 255, 0.10);
+      --chart-label: #93B4D4;
+    }
+
+    html[data-theme="bronze"] {
+      --bg: #120D09;
+      --bg-elevated: #1D150E;
+      --surface: rgba(217, 119, 6, 0.09);
+      --border: rgba(245, 185, 66, 0.16);
+      --text: #FEF7EC;
+      --text-muted: #C2A88B;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-text: #1A0F05;
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --amber: #F5B942;
+      --amber-soft: rgba(245, 185, 66, 0.18);
+      --dock-bg: rgba(24, 17, 11, 0.88);
+      --pill-active: linear-gradient(135deg, rgba(245, 158, 11, 0.30), rgba(180, 83, 9, 0.18));
+      --pill-active-border: rgba(245, 158, 11, 0.50);
+      --hero-bg: linear-gradient(145deg, #2B1D11 0%, #19110A 100%);
+      --hero-border: rgba(245, 185, 66, 0.28);
+      --acc-cash: linear-gradient(135deg, #2A1E13 0%, #1B120B 100%);
+      --acc-cash-border: rgba(245, 185, 66, 0.22);
+      --acc-card: linear-gradient(135deg, #352313 0%, #1D140B 100%);
+      --acc-card-border: rgba(245, 158, 66, 0.30);
+      --acc-text: #FEF7EC;
+      --acc-muted: rgba(254, 247, 236, 0.65);
+      --chart-grid: rgba(245, 185, 66, 0.10);
+      --chart-label: #C2A88B;
     }
 
     html[data-theme="light"] {
@@ -361,20 +426,23 @@
     }
 
     .keypad-btn {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: none;
       color: var(--text);
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 600;
-      border-radius: 16px;
-      height: 52px;
+      letter-spacing: -0.02em;
+      border-radius: 9999px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.08s ease;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
     }
     .keypad-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
+      background-color: var(--surface);
     }
 
     .modal-backdrop {
@@ -490,16 +558,17 @@
   <div id="splashScreen" role="button" aria-label="Skip intro">
     <div id="splashParticles"></div>
     <div class="splash-logo">E</div>
-    <div class="splash-title" aria-label="ESABAT">
+    <div class="splash-title" aria-label="ESAPSHI">
       <span style="animation-delay:0.15s">E</span>
       <span style="animation-delay:0.24s">S</span>
       <span style="animation-delay:0.33s">A</span>
-      <span style="animation-delay:0.42s">B</span>
-      <span style="animation-delay:0.51s">A</span>
-      <span style="animation-delay:0.60s">T</span>
+      <span style="animation-delay:0.42s">P</span>
+      <span style="animation-delay:0.51s">S</span>
+      <span style="animation-delay:0.60s">H</span>
+      <span style="animation-delay:0.69s">I</span>
     </div>
     <div class="splash-dots"><i></i><i></i><i></i><i></i></div>
-    <p id="splashTagline" class="mt-4 text-xs tracking-widest uppercase font-semibold" style="color: rgba(248, 250, 252, 0.72);"></p>
+    <p id="splashTagline" class="mt-4 text-xs tracking-widest font-semibold" style="color: rgba(248, 250, 252, 0.72);"></p>
     <p id="splashSub" class="mt-2 text-sm font-bold" style="color: #F5B942;"></p>
     <p id="splashTap" class="mt-8 text-[11px]" style="color: rgba(248, 250, 252, 0.40);"></p>
   </div>
@@ -507,7 +576,7 @@
   <!-- App Shell -->
   <div class="app-shell">
     <!-- Minimal Header: ONLY Language Switcher -->
-    <header class="sticky top-0 z-20 px-4 pt-3 pb-2 flex items-center justify-end" style="background-color: var(--bg);">
+    <header class="sticky top-0 z-20 px-4 pt-12 pb-2 flex items-center justify-end" style="background-color: var(--bg);">
       <div class="flex rounded-full p-0.5 border text-[11px] font-bold" style="background: var(--surface); border-color: var(--border);">
         <button id="langBtnQQ" type="button" class="px-3 py-1 rounded-full transition-colors">QQ</button>
         <button id="langBtnUZ" type="button" class="px-3 py-1 rounded-full transition-colors">UZ</button>
@@ -515,7 +584,7 @@
     </header>
 
     <!-- Main Content -->
-    <main id="mainContent" class="px-4 pt-1"></main>
+    <main id="mainContent" class="px-4 pt-2 pb-24"></main>
 
     <!-- Floating Glass Pill Dock + Separate Circular Profile Button -->
     <div class="dock-wrap">
@@ -563,7 +632,7 @@
 
       const I18N = {
         qq: {
-          splashTagline: 'Qarjıńızdı ańsat basqarıń',
+          splashTagline: 'QARJÍŃÍZDÍ AŃSAT BASQARÍŃ',
           splashSub: 'Kiris · Shıǵıs · Analitika',
           splashTap: 'Dawam etiw ushın basıń',
           guestName: 'Paydalanıwshı',
@@ -628,6 +697,57 @@
           netResult: 'Taza nátiyje',
           byCategory: 'KATEGORIYALAR BOYÍNSHA',
           biggestExpenses: 'EŃ ÚLKEN SHÍǴÍSLAR',
+          weeklyExpense: 'HÁPTELIK SHÍǴÍS',
+          last7Days: 'Sońǵı 7 kún',
+          prevWeekDiff: 'Ótken háptege qaraǵanda',
+          weekShort: 'Hápte',
+          quickTemplates: 'Tez shablonlar',
+          addTemplate: 'Shablon',
+          templateSaved: 'Shablon saqlandı',
+          templateApplied: 'Shablon qosıldı',
+          templateDeleted: 'Shablon óshirildi',
+          catLimitsTile: 'Kategoriya limitleri',
+          catLimitsSub: 'Aylıq sheklew',
+          backupTile: 'Zaxira / Tiklew',
+          backupSub: 'JSON saqlaw hám qaytarıw',
+          backupSave: 'Zaxira fayldı júklew',
+          backupRestore: 'Zaxiradan tiklew',
+          backupRestored: 'Maǵlıwmatlar tiklendi!',
+          backupInvalid: 'Fayl formatı qáte',
+          peakDayLabel: 'Eń kóp shıǵıs kúni',
+          limitLabel: 'Limit',
+          noLimit: 'Limit joq',
+          saveLimit: 'Saqlaw',
+          tplNamePlaceholder: 'Atı (mısalı: Túslik)',
+          tplAmountPlaceholder: 'Summa (UZS)',
+          medalsTitle: 'MEDALLAR VA YUTUQLAR',
+          medalsUnlocked: 'ochilgan',
+          mFirstTitle: 'Birinchi qadam',
+          mFirstDesc: '1-amal yozildi',
+          mWeekTitle: 'Haftalik barqarorlik',
+          mWeekDesc: '7 kunda 5+ yozuv',
+          mBudgetTitle: 'Byudjet posboni',
+          mBudgetDesc: 'Oylik limitdan oshmadi',
+          mSaverTitle: 'Tejamkor oy',
+          mSaverDesc: 'Kirim > Chiqim (bu oy)',
+          mMonthTitle: 'Oylik usta',
+          mMonthDesc: '30+ amal yozildi',
+          mYearTitle: 'Yillik karta',
+          mYearDesc: '100+ amal / Platinum',
+          medalsTitle: 'MEDALLAR HÁM JETISKENLIKLER',
+          medalsUnlocked: 'ashılǵan',
+          mFirstTitle: 'Birinshi qádem',
+          mFirstDesc: '1-ámeliyat jazıldı',
+          mWeekTitle: 'Háptelik turaqlılıq',
+          mWeekDesc: '7 kún ishinde 5+ jazıw',
+          mBudgetTitle: 'Byudjet saqshısı',
+          mBudgetDesc: 'Aylıq limitten aspadı',
+          mSaverTitle: 'Tejamkor ay',
+          mSaverDesc: 'Kiris > Shıǵıs (bul ay)',
+          mMonthTitle: 'Aylıq usta',
+          mMonthDesc: '30+ ámeliyat jazıldı',
+          mYearTitle: 'Jıllıq karta',
+          mYearDesc: '100+ ámeliyat / Platinum',
           downloadMonthReport: 'esabatın júklew',
           profileTitle: 'Profil',
           opsCount: 'ámeliyat',
@@ -636,6 +756,8 @@
             graphite: 'Grafit',
             emerald: 'Zumrad',
             obsidian: 'Obsidian',
+            midnight: 'Túngi',
+            bronze: 'Bronza',
             light: 'Jaqtı'
           },
           financeSection: 'QARJÍ',
@@ -659,7 +781,7 @@
           clearDataSub: 'Barlıq ámeliyatlardı óshiriw',
           about: 'Biz haqqımızda',
           aboutSub: 'Versiya, baylanıs hám shaǵımlar',
-          aboutDesc: 'Esabat — jeke qarjıńızdı ańsat hám tez qadaǵalaw ushın jaratılǵan Telegram Mini App.',
+          aboutDesc: 'Esapshi — jeke qarjıńızdı ańsat hám tez qadaǵalaw ushın jaratılǵan Telegram Mini App.',
           aboutVersion: 'Bot versiyası',
           aboutContact: 'Usınıs hám shaǵımlar ushın baylanıs',
           saveOk: 'Ámeliyat saqlandı!',
@@ -687,7 +809,7 @@
           debtEmpty: 'Házirshe qarz jazılmaǵan.',
           goalName: 'Maqset atı',
           goalTarget: 'Maqset summası',
-          budgetLimit: 'Aylıq limit (som)',
+          budgetLimit: 'Aylıq limit (UZS)',
           budgetUsed: 'jumsaldı',
           budgetLeft: 'qaldı',
           budgetOver: 'limitten ótti',
@@ -719,7 +841,7 @@
           months: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'],
           monthsShort: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
           thousandWord: 'mıń',
-          currencyLabel: 'som'
+          currencyLabel: 'UZS'
         },
         uz: {
           splashTagline: 'Moliyangizni oson boshqaring',
@@ -787,6 +909,29 @@
           netResult: 'Sof natija',
           byCategory: 'KATEGORIYALAR BO‘YICHA',
           biggestExpenses: 'ENG YIRIK XARAJATLAR',
+          weeklyExpense: 'HAFTALIK XARAJAT',
+          last7Days: 'So‘nggi 7 kun',
+          prevWeekDiff: 'O‘tgan haftaga nisbatan',
+          weekShort: 'Hafta',
+          quickTemplates: 'Tez shablonlar',
+          addTemplate: 'Shablon',
+          templateSaved: 'Shablon saqlandi',
+          templateApplied: 'Shablon qo‘shildi',
+          templateDeleted: 'Shablon o‘chirildi',
+          catLimitsTile: 'Kategoriya limitlari',
+          catLimitsSub: 'Oylik cheklov',
+          backupTile: 'Zaxira / Tiklash',
+          backupSub: 'JSON saqlash va qaytarish',
+          backupSave: 'Zaxira faylni yuklash',
+          backupRestore: 'Zaxiradan tiklash',
+          backupRestored: 'Ma’lumotlar tiklandi!',
+          backupInvalid: 'Fayl formati noto‘g‘ri',
+          peakDayLabel: 'Eng ko‘p xarajat kuni',
+          limitLabel: 'Limit',
+          noLimit: 'Limit yo‘q',
+          saveLimit: 'Saqlash',
+          tplNamePlaceholder: 'Nomi (masalan: Tushlik)',
+          tplAmountPlaceholder: 'Summa (UZS)',
           downloadMonthReport: 'hisobotini yuklash',
           profileTitle: 'Profil',
           opsCount: 'ta amaliyot',
@@ -795,6 +940,8 @@
             graphite: 'Grafit',
             emerald: 'Zumrad',
             obsidian: 'Obsidian',
+            midnight: 'Tungi',
+            bronze: 'Bronza',
             light: 'Yorug‘'
           },
           financeSection: 'MOLIYA',
@@ -818,7 +965,7 @@
           clearDataSub: 'Barcha amaliyotlarni o‘chirish',
           about: 'Biz haqimizda',
           aboutSub: 'Versiya, aloqa va shikoyatlar',
-          aboutDesc: 'Esabat — shaxsiy moliyangizni oson va tez nazorat qilish uchun yaratilgan Telegram Mini App.',
+          aboutDesc: 'Esapshi — shaxsiy moliyangizni oson va tez nazorat qilish uchun yaratilgan Telegram Mini App.',
           aboutVersion: 'Bot versiyasi',
           aboutContact: 'Taklif va shikoyatlar uchun aloqa',
           saveOk: 'Amaliyot saqlandi!',
@@ -846,7 +993,7 @@
           debtEmpty: 'Hozircha qarz yozilmagan.',
           goalName: 'Maqsad nomi',
           goalTarget: 'Maqsad summasi',
-          budgetLimit: 'Oylik limit (so‘m)',
+          budgetLimit: 'Oylik limit (UZS)',
           budgetUsed: 'sarflandi',
           budgetLeft: 'qoldi',
           budgetOver: 'limitdan oshdi',
@@ -878,7 +1025,7 @@
           months: ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'],
           monthsShort: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
           thousandWord: 'ming',
-          currencyLabel: 'so‘m'
+          currencyLabel: 'UZS'
         }
       };
 
@@ -899,6 +1046,42 @@
         { id: 'other', type: 'income', emoji: '💰', builtin: true, color: '#14B8A6' }
       ];
 
+      const DISTINCT_PALETTE = [
+        '#EF4444', '#3B82F6', '#10B981', '#F59E0B',
+        '#A855F7', '#EC4899', '#06B6D4', '#F97316',
+        '#14B8A6', '#6366F1', '#84CC16', '#F43F5E',
+        '#0EA5E9', '#D946EF', '#EAB308', '#8B5CF6'
+      ];
+
+      function buildDistinctColorMap(catIds) {
+        const used = new Set();
+        const map = {};
+        catIds.forEach((cid) => {
+          const cat = state.categories.find(c => c.id === cid);
+          let col = cat && cat.color ? cat.color.toUpperCase() : '';
+          // Treat legacy hardcoded gold duplicates cleanly by reassigning when already used
+          if (!col || used.has(col)) {
+            const next = DISTINCT_PALETTE.find(p => !used.has(p.toUpperCase()));
+            col = next ? next.toUpperCase() : DISTINCT_PALETTE[used.size % DISTINCT_PALETTE.length];
+          }
+          used.add(col);
+          map[cid] = col;
+        });
+        return map;
+      }
+
+      function pickUnusedCatColor() {
+        const used = new Set(state.categories.map(c => (c.color || '').toUpperCase()));
+        return DISTINCT_PALETTE.find(p => !used.has(p.toUpperCase())) || DISTINCT_PALETTE[state.categories.length % DISTINCT_PALETTE.length];
+      }
+
+      function txDisplayTitle(tx) {
+        const cname = catName(tx.categoryId);
+        const note = (tx.note || '').trim();
+        if (!note || note.toLowerCase() === cname.trim().toLowerCase()) return cname;
+        return cname + ' · ' + note;
+      }
+
       function defaultState() {
         return {
           lang: 'qq',
@@ -914,7 +1097,9 @@
           transactions: [],
           debts: [],
           goals: [],
-          recurring: []
+          recurring: [],
+          templates: [],
+          categoryLimits: {}
         };
       }
 
@@ -929,10 +1114,12 @@
             { id: 'cash', balance: Number((parsed.accounts || []).find(a => a.id === 'cash')?.balance) || 0, icon: '💵', isPrimary: true },
             { id: 'card', balance: Number((parsed.accounts || []).find(a => a.id === 'card')?.balance) || 0, icon: '💳', isPrimary: false }
           ];
-          if (!['graphite', 'emerald', 'obsidian', 'light'].includes(merged.theme)) {
+          if (!['graphite', 'emerald', 'obsidian', 'midnight', 'bronze', 'light'].includes(merged.theme)) {
             merged.theme = 'graphite';
           }
           // Always pick up Telegram first_name when available if not customized
+          if (!Array.isArray(merged.templates)) merged.templates = [];
+          if (!merged.categoryLimits || typeof merged.categoryLimits !== 'object') merged.categoryLimits = {};
           if (!merged.userName && tgUser && tgUser.first_name) {
             merged.userName = tgUser.first_name;
           }
@@ -942,10 +1129,163 @@
         }
       }
 
+      const CLOUD_META_KEY = 'esapshi_meta';
+      const CLOUD_CHUNK_PREFIX = 'esapshi_c';
+      const CLOUD_CHUNK_SIZE = 1800; // safe under 4096 UTF-8 bytes even with emojis/Cyrillic
+      let cloudSyncTimer = null;
+
+      function hasCloudStorage() {
+        try {
+          return !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function' && (!tg.isVersionAtLeast || tg.isVersionAtLeast('6.9')));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function cloudGet(key) {
+        return new Promise((resolve) => {
+          try {
+            tg.CloudStorage.getItem(key, (err, val) => resolve(err ? null : val));
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function cloudGetMany(keys) {
+        return new Promise((resolve) => {
+          try {
+            tg.CloudStorage.getItems(keys, (err, vals) => resolve(err ? null : vals));
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function cloudSet(key, val) {
+        return new Promise((resolve) => {
+          try {
+            tg.CloudStorage.setItem(key, val, (err, ok) => resolve(!err && !!ok));
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      function cloudRemove(keys) {
+        return new Promise((resolve) => {
+          if (!keys || !keys.length) return resolve(true);
+          try {
+            tg.CloudStorage.removeItems(keys, () => resolve(true));
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function pushStateToCloud() {
+        if (!hasCloudStorage()) return;
+        try {
+          const payload = JSON.stringify(state);
+          const chunks = [];
+          for (let i = 0; i < payload.length; i += CLOUD_CHUNK_SIZE) {
+            chunks.push(payload.slice(i, i + CLOUD_CHUNK_SIZE));
+          }
+          if (chunks.length > 500) return; // safety guard
+          const prevMetaRaw = await cloudGet(CLOUD_META_KEY);
+          let prevCount = 0;
+          try { prevCount = prevMetaRaw ? (JSON.parse(prevMetaRaw).chunks || 0) : 0; } catch (e) {}
+
+          for (let i = 0; i < chunks.length; i++) {
+            const ok = await cloudSet(CLOUD_CHUNK_PREFIX + i, chunks[i]);
+            if (!ok) return;
+          }
+          await cloudSet(CLOUD_META_KEY, JSON.stringify({
+            chunks: chunks.length,
+            updatedAt: Number(state._updatedAt) || Date.now()
+          }));
+          if (prevCount > chunks.length) {
+            const stale = [];
+            for (let i = chunks.length; i < prevCount; i++) stale.push(CLOUD_CHUNK_PREFIX + i);
+            await cloudRemove(stale);
+          }
+        } catch (e) {}
+      }
+
+      function scheduleCloudPush() {
+        if (!hasCloudStorage()) return;
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => { pushStateToCloud(); }, 600);
+      }
+
+      async function pullFromCloudIfNewer() {
+        if (!hasCloudStorage()) return;
+        try {
+          const metaRaw = await cloudGet(CLOUD_META_KEY);
+          const localHasData = (state.transactions && state.transactions.length > 0) ||
+            (state.accounts && state.accounts.some(a => (Number(a.balance) || 0) !== 0)) ||
+            (state.debts && state.debts.length > 0) ||
+            (state.goals && state.goals.length > 0);
+          const localTs = Number(state._updatedAt) || 0;
+
+          if (!metaRaw) {
+            if (localHasData) {
+              if (!state._updatedAt) {
+                state._updatedAt = Date.now();
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+              }
+              await pushStateToCloud();
+            }
+            return;
+          }
+          let meta;
+          try { meta = JSON.parse(metaRaw); } catch (e) { return; }
+          const count = Number(meta && meta.chunks) || 0;
+          const cloudTs = Number(meta && meta.updatedAt) || 0;
+          if (count <= 0) return;
+
+          if (cloudTs > localTs || (!localHasData && cloudTs >= localTs)) {
+            const keys = Array.from({ length: count }, (_, i) => CLOUD_CHUNK_PREFIX + i);
+            const vals = await cloudGetMany(keys);
+            if (!vals) return;
+            let full = '';
+            for (let i = 0; i < count; i++) {
+              const part = vals[CLOUD_CHUNK_PREFIX + i];
+              if (typeof part !== 'string') return;
+              full += part;
+            }
+            const parsed = JSON.parse(full);
+            if (!parsed || typeof parsed !== 'object') return;
+            const merged = Object.assign(defaultState(), parsed);
+            merged.accounts = [
+              { id: 'cash', balance: Number((parsed.accounts || []).find(a => a.id === 'cash')?.balance) || 0, icon: '💵', isPrimary: true },
+              { id: 'card', balance: Number((parsed.accounts || []).find(a => a.id === 'card')?.balance) || 0, icon: '💳', isPrimary: false }
+            ];
+            if (!['graphite', 'emerald', 'obsidian', 'midnight', 'bronze', 'light'].includes(merged.theme)) {
+              merged.theme = 'graphite';
+            }
+            if (!Array.isArray(merged.templates)) merged.templates = [];
+            if (!merged.categoryLimits || typeof merged.categoryLimits !== 'object') merged.categoryLimits = {};
+            merged._updatedAt = cloudTs;
+            state = merged;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            if (typeof applyTheme === 'function') applyTheme();
+            if (typeof renderAll === 'function') renderAll();
+            if (typeof showToast === 'function') {
+              showToast(state.lang === 'qq' ? '☁️ Telegram bulutınan sinxronizatsiyalandı' : '☁️ Telegram bulutidan sinxronizatsiyalandi');
+            }
+          } else if (localTs > cloudTs && localHasData) {
+            await pushStateToCloud();
+          }
+        } catch (e) {}
+      }
+
       function saveState() {
         try {
+          state._updatedAt = Date.now();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+        scheduleCloudPush();
       }
 
       let state = loadState();
@@ -962,6 +1302,7 @@
       let analyticsPeriod = 'this';
       let lastDeletedTx = null;
       let chartDaily = null;
+      let chartWeekly = null;
       let chartMonthly = null;
       let chartDoughnut = null;
 
@@ -993,8 +1334,10 @@
       }
 
       function fmtNum(n) {
-        const sign = n < 0 ? '-' : '';
-        const abs = Math.round(Math.abs(Number(n) || 0));
+        const num = Number(n) || 0;
+        const abs = Math.round(Math.abs(num));
+        if (abs === 0) return '0';
+        const sign = num < 0 ? '-' : '';
         return sign + abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       }
 
@@ -1458,7 +1801,7 @@
               <div class="flex items-center gap-3 min-w-0">
                 <span class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0" style="background: ${isExp ? 'var(--red-soft)' : 'var(--green-soft)'};">${cat.emoji}</span>
                 <div class="min-w-0">
-                  <p class="text-sm font-semibold truncate">${escHtml(catName(tx.categoryId))}${tx.note ? ' · ' + escHtml(tx.note) : ''}</p>
+                  <p class="text-sm font-semibold truncate">${escHtml(txDisplayTitle(tx))}</p>
                   <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${escHtml(accName(tx.accountId))} · ${timeLabel(tx.date)}</p>
                 </div>
               </div>
@@ -1480,73 +1823,102 @@
         }
         const rawAmt = Number(addDraft.amountStr) || 0;
         const quickChips = [5000, 10000, 20000, 50000, 100000, 500000];
+        const catColorMap = buildDistinctColorMap(filteredCats.map(c => c.id));
+        const fmtCompact = (n) => {
+          if (Math.abs(n) >= 1000000) return (n / 1000000).toFixed(1).replace('.0', '') + 'M';
+          if (Math.abs(n) >= 1000) return Math.round(n / 1000) + 'k';
+          return String(n);
+        };
 
         return `
+          <!-- Header -->
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xl font-bold">${addDraft.editId ? t('editTitle') : t('addTitle')}</h2>
-            <button id="addTransferBtn" type="button" class="surface-btn px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1">⇄ ${t('transfer')}</button>
+            <h2 class="text-xl font-bold tracking-tight">${addDraft.editId ? t('editTitle') : t('addTitle')}</h2>
+            <button id="addTransferBtn" type="button" class="surface-btn px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1 opacity-90">⇄ ${t('transfer')}</button>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 mb-3">
-            <button id="typeExpBtn" type="button" class="py-2.5 rounded-2xl text-sm font-bold border" style="background: ${isExp ? 'var(--red-soft)' : 'var(--surface)'}; border-color: ${isExp ? 'var(--red)' : 'var(--border)'}; color: ${isExp ? 'var(--red)' : 'var(--text-muted)'};">🔴 ${t('expense')}</button>
-            <button id="typeIncBtn" type="button" class="py-2.5 rounded-2xl text-sm font-bold border" style="background: ${!isExp ? 'var(--green-soft)' : 'var(--surface)'}; border-color: ${!isExp ? 'var(--green)' : 'var(--border)'}; color: ${!isExp ? 'var(--green)' : 'var(--text-muted)'};">🟢 ${t('income')}</button>
+          <!-- Sleek Segmented Type Toggle -->
+          <div class="grid grid-cols-2 p-1 rounded-full mb-3 border" style="background: var(--surface); border-color: var(--border);">
+            <button id="typeExpBtn" type="button" class="py-1.5 rounded-full text-xs font-bold transition-all" style="background: ${isExp ? '#EF4444' : 'transparent'}; color: ${isExp ? '#FFFFFF' : 'var(--text-muted)'};">${t('expense')}</button>
+            <button id="typeIncBtn" type="button" class="py-1.5 rounded-full text-xs font-bold transition-all" style="background: ${!isExp ? '#10B981' : 'transparent'}; color: ${!isExp ? '#FFFFFF' : 'var(--text-muted)'};">${t('income')}</button>
           </div>
 
-          <p class="text-[10px] font-bold tracking-wider uppercase mb-2" style="color: var(--text-muted);">${isExp ? t('whichAccount') : t('toAccount')}</p>
-          <div class="grid grid-cols-2 gap-2 mb-3">
+          <!-- Minimal Inline Account Pills -->
+          <div class="flex items-center justify-center gap-2 mb-2">
             ${state.accounts.map(a => {
               const sel = a.id === acc.id;
               return `
-                <button type="button" data-acc="${a.id}" class="acc-chip px-3.5 py-2.5 rounded-2xl border text-left transition-all" style="background: ${sel ? 'var(--accent-soft)' : 'var(--surface)'}; border-color: ${sel ? 'var(--accent)' : 'var(--border)'}; color: var(--text);">
-                  <p class="text-xs font-bold">${a.icon} ${escHtml(accName(a.id))}</p>
-                  <p class="text-[10px]" style="color: var(--text-muted);">${fmtNum(a.balance)} UZS</p>
+                <button type="button" data-acc="${a.id}" class="acc-chip px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all border" style="background: ${sel ? 'var(--accent-soft)' : 'transparent'}; border-color: ${sel ? 'var(--accent)' : 'var(--border)'}; color: ${sel ? 'var(--text)' : 'var(--text-muted)'};">
+                  <span>${a.icon}</span>
+                  <span>${escHtml(accName(a.id))}</span>
+                  <span class="opacity-70 text-[10px]">${fmtCompact(a.balance)}</span>
                 </button>
               `;
             }).join('')}
           </div>
 
-          <div class="card p-4 text-center mb-3" style="border-color: ${isExp ? 'rgba(239,68,68,0.4)' : 'rgba(16,185,129,0.4)'};">
-            <p class="text-4xl font-extrabold tracking-tight" style="color: ${isExp ? 'var(--red)' : 'var(--green)'};">${fmtNum(rawAmt)} <span class="text-base font-medium muted-in-card" style="color: var(--text-muted);">${t('currencyLabel')}</span></p>
-            <p class="text-xs mt-1.5 muted-in-card" style="color: var(--text-muted);">${acc.icon} ${escHtml(accName(acc.id))} ${t('balanceLabel')}: ${fmtNum(acc.balance)} ${t('currencyLabel')}</p>
+          <!-- Frameless Hero Amount -->
+          <div class="py-4 text-center">
+            <p class="text-[44px] leading-none font-extrabold tracking-tight" style="color: ${rawAmt > 0 ? (isExp ? 'var(--red)' : 'var(--green)') : 'var(--text)'};">
+              ${fmtNum(rawAmt)} <span class="text-base font-medium" style="color: var(--text-muted);">${t('currencyLabel')}</span>
+            </p>
+            <p class="text-[11px] mt-1.5" style="color: var(--text-muted);">${escHtml(accName(acc.id))} ${t('balanceLabel')}: ${fmtNum(acc.balance)} ${t('currencyLabel')}</p>
           </div>
 
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar mb-3">
+          <!-- Subtle Quick-Add Strip -->
+          <div class="flex justify-center gap-1.5 overflow-x-auto no-scrollbar mb-3 px-1">
             ${quickChips.map(v => {
-              const lbl = v >= 10000 ? '+' + (v / 1000) + ' ' + t('thousandWord') : '+' + fmtNum(v);
-              return `<button type="button" data-qval="${v}" class="qadd-chip surface-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">${lbl}</button>`;
+              const lbl = '+' + (v >= 1000 ? (v / 1000) + 'k' : fmtNum(v));
+              return `<button type="button" data-qval="${v}" class="qadd-chip px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 border-0" style="background: var(--surface); color: var(--text-muted);">${lbl}</button>`;
             }).join('')}
           </div>
 
-          <div class="grid grid-cols-3 gap-2 mb-3">
+          <!-- 1-Tap Quick Templates -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mb-2 px-1">
+            ${(state.templates || []).map(tpl => {
+              const cat = state.categories.find(c => c.id === tpl.categoryId) || { emoji: '⚡' };
+              return `<button type="button" data-tplid="${tpl.id}" class="tpl-chip px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 flex items-center gap-1 border" style="background: var(--surface); border-color: var(--border); color: var(--text);"><span>${cat.emoji}</span><span>${escHtml(tpl.name)}</span><span class="opacity-65">${fmtCompact(tpl.amount)}</span></button>`;
+            }).join('')}
+            <button id="addTplBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 border border-dashed" style="border-color: var(--border); color: var(--text-muted);">+ ${t('addTemplate')}</button>
+          </div>
+
+          <!-- Borderless Minimalist Numpad -->
+          <div class="grid grid-cols-3 gap-x-4 gap-y-1 max-w-[320px] mx-auto mb-4">
             ${['1','2','3','4','5','6','7','8','9','000','0','back'].map(k => `
-              <button type="button" data-key="${k}" class="keypad-btn">${k === 'back' ? '⌫' : k}</button>
+              <button type="button" data-key="${k}" class="keypad-btn ${k === '000' ? 'text-lg opacity-80' : ''}">${k === 'back' ? '⌫' : k}</button>
             `).join('')}
           </div>
 
-          <input id="txNoteInput" type="text" value="${escHtml(addDraft.note)}" placeholder="${t('notePlaceholder')}" class="w-full rounded-2xl px-4 py-3 text-sm mb-3 outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
-
-          <div class="flex items-center justify-between mb-2">
+          <!-- Minimal Category Selector -->
+          <div class="flex items-center justify-between mb-2 px-1">
             <span class="text-[10px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">${t('categoryLabel')} · ${t('optional')}</span>
             <button id="manageCatsBtn" type="button" class="text-[11px] font-semibold" style="color: var(--accent);">✎ ${t('manageCats')}</button>
           </div>
-          <div class="grid grid-cols-3 gap-2 mb-4">
+          <div class="grid grid-cols-4 gap-2 mb-3">
             ${filteredCats.map(c => {
               const sel = c.id === addDraft.categoryId;
+              const col = catColorMap[c.id] || c.color || '#F5B942';
               return `
-                <button type="button" data-cat="${c.id}" class="cat-chip rounded-2xl p-2.5 flex flex-col items-center gap-1 border" style="background: ${sel ? 'var(--accent-soft)' : 'var(--bg-elevated)'}; border-color: ${sel ? 'var(--accent)' : 'var(--border)'}; color: ${sel ? 'var(--text)' : (state.theme === 'obsidian' ? '#0F172A' : 'var(--text)')};">
-                  <span class="text-xl">${c.emoji}</span>
-                  <span class="text-[11px] font-semibold truncate max-w-full">${escHtml(catName(c.id))}</span>
+                <button type="button" data-cat="${c.id}" class="cat-chip py-2 px-1 rounded-2xl flex flex-col items-center gap-1.5 transition-all" style="background: ${sel ? 'var(--surface)' : 'transparent'};">
+                  <span class="w-10 h-10 rounded-full flex items-center justify-center text-lg transition-all" style="background: ${sel ? col + '28' : 'var(--surface)'}; box-shadow: ${sel ? '0 0 0 2px ' + col : 'none'};">${c.emoji}</span>
+                  <span class="text-[10px] font-semibold truncate max-w-full" style="color: ${sel ? 'var(--text)' : 'var(--text-muted)'};">${escHtml(catName(c.id))}</span>
                 </button>
               `;
             }).join('')}
-            <button id="addNewCatBtn" type="button" class="surface-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-dashed">
-              <span class="text-xl">➕</span>
-              <span class="text-[11px] font-semibold">${t('newCat')}</span>
+            <button id="addNewCatBtn" type="button" class="py-2 px-1 rounded-2xl flex flex-col items-center gap-1.5">
+              <span class="w-10 h-10 rounded-full flex items-center justify-center text-base border border-dashed" style="border-color: var(--border); color: var(--text-muted);">+</span>
+              <span class="text-[10px] font-semibold" style="color: var(--text-muted);">${t('newCat')}</span>
             </button>
           </div>
 
-          <button id="saveTxBtn" type="button" class="w-full py-3.5 rounded-2xl text-sm font-bold text-white shadow-lg mb-2" style="background: ${isExp ? 'linear-gradient(135deg, #EF4444, #B91C1C)' : 'linear-gradient(135deg, #10B981, #059669)'};">${addDraft.editId ? t('updateBtn') : t('saveBtn')}</button>
-          ${addDraft.editId ? `<button id="cancelEditBtn" type="button" class="surface-btn w-full py-3 rounded-2xl text-sm font-semibold mb-4">${t('cancel')}</button>` : ''}
+          <!-- Clean Note Input -->
+          <input id="txNoteInput" type="text" value="${escHtml(addDraft.note)}" placeholder="${t('notePlaceholder')}" class="w-full rounded-2xl px-4 py-2.5 text-sm mb-3 outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
+
+          <!-- Sticky Primary Save Button -->
+          <div class="sticky bottom-[78px] z-10 pt-2 pb-1 -mx-1 px-1" style="background: linear-gradient(to top, var(--bg) 70%, transparent);">
+            <button id="saveTxBtn" type="button" class="w-full py-3 rounded-full text-sm font-bold text-white shadow-xl" style="background: ${isExp ? 'linear-gradient(135deg, #EF4444, #DC2626)' : 'linear-gradient(135deg, #10B981, #059669)'};">${addDraft.editId ? t('updateBtn') : t('saveBtn')}</button>
+          </div>
+          ${addDraft.editId ? `<button id="cancelEditBtn" type="button" class="surface-btn w-full py-3 rounded-full text-sm font-semibold mb-4">${t('cancel')}</button>` : ''}
         `;
       }
 
@@ -1607,9 +1979,69 @@
       // ========================
       // RENDER: ANALYTICS (UPGRADED!)
       // ========================
+      function getWeeklyStats() {
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const dayMs = 86400000;
+        const days = [];
+        let weekTotal = 0;
+        let prevWeekTotal = 0;
+        const wkQQ = ['Jek', 'Dúy', 'Siy', 'Sár', 'Piy', 'Jum', 'She'];
+        const wkUZ = ['Yak', 'Du', 'Se', 'Cho', 'Pay', 'Ju', 'Sha'];
+
+        for (let i = 6; i >= 0; i--) {
+          const dStart = todayStart - i * dayMs;
+          const dEnd = dStart + dayMs;
+          const dt = new Date(dStart);
+          const lbl = (state.lang === 'qq' ? wkQQ : wkUZ)[dt.getDay()];
+          let sum = 0;
+          state.transactions.forEach(tx => {
+            if (tx.type === 'expense') {
+              const tms = new Date(tx.date).getTime();
+              if (tms >= dStart && tms < dEnd) sum += Number(tx.amount) || 0;
+            }
+          });
+          weekTotal += sum;
+          days.push({ label: lbl, value: sum, dateNum: dt.getDate(), isToday: i === 0 });
+        }
+        const prevStart = todayStart - 13 * dayMs;
+        const prevEnd = todayStart - 6 * dayMs;
+        state.transactions.forEach(tx => {
+          if (tx.type === 'expense') {
+            const tms = new Date(tx.date).getTime();
+            if (tms >= prevStart && tms < prevEnd) prevWeekTotal += Number(tx.amount) || 0;
+          }
+        });
+        const diffPct = prevWeekTotal > 0 ? Math.round(((weekTotal - prevWeekTotal) / prevWeekTotal) * 100) : null;
+        return { days, weekTotal, weekAvg: Math.round(weekTotal / 7), prevWeekTotal, diffPct };
+      }
+
+      function getPeakWeekday(list) {
+        const totals = [0, 0, 0, 0, 0, 0, 0];
+        list.forEach(tx => {
+          if (tx.type === 'expense') totals[new Date(tx.date).getDay()] += Number(tx.amount) || 0;
+        });
+        let maxIdx = -1, maxVal = 0;
+        totals.forEach((v, i) => { if (v > maxVal) { maxVal = v; maxIdx = i; } });
+        if (maxIdx === -1 || maxVal <= 0) return null;
+        const namesQQ = ['Jekshembi', 'Dúyshembi', 'Siyshembi', 'Sárshembi', 'Piyshembi', 'Juma', 'Shembi'];
+        const namesUZ = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+        return { day: (state.lang === 'qq' ? namesQQ : namesUZ)[maxIdx], total: maxVal };
+      }
+
       function renderAnalytics() {
-        const key = analyticsPeriod === 'this' ? currentMonthKey() : (analyticsPeriod === 'prev' ? prevMonthKey(1) : 'all');
-        const list = state.transactions.filter(tx => key === 'all' || getMonthKey(tx.date) === key);
+        const nowTs = Date.now();
+        const weekStartTs = (() => {
+          const n = new Date();
+          return new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime() - 6 * 86400000;
+        })();
+        const key = analyticsPeriod === 'this' ? currentMonthKey() : (analyticsPeriod === 'prev' ? prevMonthKey(1) : analyticsPeriod);
+        const list = state.transactions.filter(tx => {
+          if (key === 'all') return true;
+          if (key === 'week') return new Date(tx.date).getTime() >= weekStartTs && new Date(tx.date).getTime() <= nowTs + 86400000;
+          return getMonthKey(tx.date) === key;
+        });
+        const wkStats = getWeeklyStats();
 
         let inc = 0;
         let exp = 0;
@@ -1627,9 +2059,11 @@
         biggestList.sort((a, b) => b.amount - a.amount);
         const topBiggest = biggestList.slice(0, 5);
         const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+        const analyticsColorMap = buildDistinctColorMap(sortedCats.map(([cid]) => cid));
 
         const avgDaily = (() => {
           if (key === 'all') return 0;
+          if (key === 'week') return Math.round(exp / 7);
           const [y, m] = key.split('-').map(Number);
           const daysInMonth = new Date(y, m, 0).getDate();
           return daysInMonth > 0 ? Math.round(exp / daysInMonth) : 0;
@@ -1642,43 +2076,72 @@
             <h2 class="text-xl font-bold">${t('analyticsTitle')}</h2>
           </div>
 
-          <div class="grid grid-cols-3 gap-1.5 mb-4 p-1 rounded-2xl border" style="background: var(--surface); border-color: var(--border);">
-            ${[['this', t('thisMonth')], ['prev', t('prevMonth')], ['all', t('all')]].map(([id, lbl]) => `
-              <button type="button" data-ap="${id}" class="ap-btn py-2 rounded-xl text-xs font-bold" style="background: ${analyticsPeriod === id ? 'var(--accent)' : 'transparent'}; color: ${analyticsPeriod === id ? 'var(--accent-text)' : 'var(--text-muted)'};">${lbl}</button>
+          <div class="grid grid-cols-4 gap-1 mb-4 p-1 rounded-2xl border" style="background: var(--surface); border-color: var(--border);">
+            ${[['week', t('weekShort')], ['this', t('thisMonth')], ['prev', t('prevMonth')], ['all', t('all')]].map(([id, lbl]) => `
+              <button type="button" data-ap="${id}" class="ap-btn py-2 rounded-xl text-[11px] font-bold" style="background: ${analyticsPeriod === id ? 'var(--accent)' : 'transparent'}; color: ${analyticsPeriod === id ? 'var(--accent-text)' : 'var(--text-muted)'};">${lbl}</button>
             `).join('')}
           </div>
 
-          <div class="grid grid-cols-3 gap-2 mb-4">
-            <div class="card p-3">
-              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('income')}</p>
-              <p class="text-xs font-extrabold mt-1" style="color: var(--green);">+${state.hideBalance ? '•••' : fmtNum(inc)}</p>
+          <!-- Minimalist Single-Card Summary -->
+          <div class="card px-4 py-3.5 mb-3">
+            <div class="grid grid-cols-3 divide-x text-center" style="border-color: var(--border);">
+              <div class="pr-2">
+                <p class="text-[10px] uppercase tracking-wider muted-in-card" style="color: var(--text-muted);">${t('income')}</p>
+                <p class="text-sm font-extrabold mt-1" style="color: var(--green);">+${state.hideBalance ? '•••' : fmtNum(inc)}</p>
+              </div>
+              <div class="px-2" style="border-color: var(--border);">
+                <p class="text-[10px] uppercase tracking-wider muted-in-card" style="color: var(--text-muted);">${t('expense')}</p>
+                <p class="text-sm font-extrabold mt-1" style="color: var(--red);">${state.hideBalance ? '•••' : (exp > 0 ? '-' + fmtNum(exp) : '0')}</p>
+              </div>
+              <div class="pl-2" style="border-color: var(--border);">
+                <p class="text-[10px] uppercase tracking-wider muted-in-card" style="color: var(--text-muted);">${t('netBalance')}</p>
+                <p class="text-sm font-extrabold mt-1">${state.hideBalance ? '•••' : fmtNum(inc - exp)}</p>
+              </div>
             </div>
-            <div class="card p-3">
-              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('expense')}</p>
-              <p class="text-xs font-extrabold mt-1" style="color: var(--red);">-${state.hideBalance ? '•••' : fmtNum(exp)}</p>
+          </div>
+
+          ${(() => {
+            const pk = getPeakWeekday(list);
+            if (!pk) return '';
+            return `
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl mb-4 border" style="background: var(--surface); border-color: var(--border);">
+                <span class="text-[11px] font-medium" style="color: var(--text-muted);">🔥 ${t('peakDayLabel')}</span>
+                <span class="text-xs font-bold">${escHtml(pk.day)} · <span style="color: var(--red);">-${state.hideBalance ? '•••' : fmtNum(pk.total)} UZS</span></span>
+              </div>
+            `;
+          })()}
+
+          <!-- 0. Weekly Expense Card -->
+          <div class="flex items-center justify-between mb-2 px-1">
+            <p class="text-[11px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">📆 ${t('weeklyExpense')} · ${t('last7Days')}</p>
+            ${wkStats.diffPct !== null ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: ${wkStats.diffPct > 0 ? 'var(--red-soft)' : 'var(--green-soft)'}; color: ${wkStats.diffPct > 0 ? 'var(--red)' : 'var(--green)'};">${wkStats.diffPct > 0 ? '↑ +' : '↓ '}${wkStats.diffPct}%</span>` : ''}
+          </div>
+          <div class="card p-3.5 mb-4">
+            <div class="flex items-baseline justify-between mb-2">
+              <p class="text-lg font-extrabold" style="color: var(--red);">${state.hideBalance ? '••••' : '-' + fmtNum(wkStats.weekTotal) + ' UZS'}</p>
+              <p class="text-[11px] muted-in-card" style="color: var(--text-muted);">${t('dailyAvg')}: <b>${state.hideBalance ? '•••' : fmtNum(wkStats.weekAvg)}</b></p>
             </div>
-            <div class="card p-3">
-              <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${t('netBalance')}</p>
-              <p class="text-xs font-extrabold mt-1">${state.hideBalance ? '•••' : fmtNum(inc - exp)}</p>
-            </div>
+            ${wkStats.weekTotal <= 0
+              ? `<div class="h-24 flex items-center justify-center text-xs font-medium muted-in-card" style="color: var(--text-muted);">📭 ${t('noDataAnalytics')}</div>`
+              : `<div class="relative h-40"><canvas id="weeklyExpenseChart"></canvas></div>`}
           </div>
 
           <!-- 1. Daily Expense Chart -->
           <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">📅 ${t('dailyExpense')}</p>
           <div class="card p-3.5 mb-4">
             <p class="text-[11px] muted-in-card mb-2" style="color: var(--text-muted);">${t('dailyAvg')}: <b>${fmtNum(avgDaily)} UZS</b></p>
-            <div class="relative h-48">
-              <canvas id="dailyExpenseChart"></canvas>
-            </div>
+            ${exp <= 0
+              ? `<div class="h-24 flex items-center justify-center text-xs font-medium muted-in-card" style="color: var(--text-muted);">📭 ${t('noDataAnalytics')}</div>`
+              : `<div class="relative h-48"><canvas id="dailyExpenseChart"></canvas></div>`}
           </div>
 
           <!-- 2. 3-Month Dynamics Chart -->
           <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">📈 ${t('monthlyDynamics')}</p>
           <div class="card p-3.5 mb-4">
             <p class="text-[11px] muted-in-card mb-2" style="color: var(--text-muted);">${t('dynamicsLegend')}</p>
-            <div class="relative h-52">
-              <canvas id="monthlyDynChart"></canvas>
-            </div>
+            ${state.transactions.length === 0
+              ? `<div class="h-24 flex items-center justify-center text-xs font-medium muted-in-card" style="color: var(--text-muted);">📭 ${t('noDataAnalytics')}</div>`
+              : `<div class="relative h-52"><canvas id="monthlyDynChart"></canvas></div>`}
           </div>
 
           <!-- 3. Category Doughnut & Breakdown -->
@@ -1690,21 +2153,27 @@
           ` : `
             <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">🍩 ${t('byCategory')}</p>
             <div class="card p-4 mb-4">
-              <div class="relative h-52 mb-3">
+              <div class="relative h-60 mb-4 pt-1">
                 <canvas id="expenseChart"></canvas>
               </div>
               <div class="space-y-3">
                 ${sortedCats.map(([cid, val]) => {
                   const cat = state.categories.find(c => c.id === cid) || { emoji: '📦', color: '#F5B942' };
+                  const barColor = analyticsColorMap[cid] || cat.color || '#F5B942';
                   const pct = exp > 0 ? Math.round((val / exp) * 100) : 0;
+                  const catLimit = Number((state.categoryLimits || {})[cid]) || 0;
+                  const limPct = catLimit > 0 ? Math.round((val / catLimit) * 100) : 0;
+                  const limBadge = catLimit > 0
+                    ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style="background: ${limPct >= 100 ? 'var(--red-soft)' : (limPct >= 80 ? 'rgba(245,158,11,0.18)' : 'var(--green-soft)')}; color: ${limPct >= 100 ? 'var(--red)' : (limPct >= 80 ? '#F59E0B' : 'var(--green)')};">${limPct}% ${t('limitLabel')}</span>`
+                    : '';
                   return `
                     <div>
-                      <div class="flex items-center justify-between text-xs font-semibold mb-1">
-                        <span>${cat.emoji} ${escHtml(catName(cid))} <span class="muted-in-card" style="color: var(--text-muted);">(${pct}%)</span></span>
-                        <span>${fmtNum(val)} UZS</span>
+                      <div class="flex items-center justify-between text-xs font-semibold mb-1 gap-2">
+                        <span class="flex items-center gap-1.5 min-w-0 truncate"><span class="w-2 h-2 rounded-full inline-block shrink-0" style="background: ${barColor};"></span>${cat.emoji} ${escHtml(catName(cid))} <span class="muted-in-card" style="color: var(--text-muted);">(${pct}%)</span> ${limBadge}</span>
+                        <span class="shrink-0">${fmtNum(val)} UZS</span>
                       </div>
                       <div class="h-1.5 rounded-full overflow-hidden surface-in-card" style="background: var(--surface);">
-                        <div class="h-full rounded-full" style="width: ${pct}%; background: ${cat.color || '#F5B942'};"></div>
+                        <div class="h-full rounded-full transition-all" style="width: ${pct}%; background: ${limPct >= 100 ? '#EF4444' : barColor};"></div>
                       </div>
                     </div>
                   `;
@@ -1725,7 +2194,7 @@
                       <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0" style="background: var(--accent-soft); color: var(--accent);">${idx + 1}</span>
                       <span class="text-lg shrink-0">${cat.emoji}</span>
                       <div class="min-w-0">
-                        <p class="text-xs font-bold truncate">${escHtml(catName(tx.categoryId))}${tx.note ? ' · ' + escHtml(tx.note) : ''}</p>
+                        <p class="text-xs font-bold truncate">${escHtml(txDisplayTitle(tx))}</p>
                         <p class="text-[10px] muted-in-card" style="color: var(--text-muted);">${dateShort(tx.date)}</p>
                       </div>
                     </div>
@@ -1742,6 +2211,7 @@
 
       function destroyCharts() {
         if (chartDaily) { chartDaily.destroy(); chartDaily = null; }
+        if (chartWeekly) { chartWeekly.destroy(); chartWeekly = null; }
         if (chartMonthly) { chartMonthly.destroy(); chartMonthly = null; }
         if (chartDoughnut) { chartDoughnut.destroy(); chartDoughnut = null; }
       }
@@ -1752,6 +2222,42 @@
         const styles = getComputedStyle(document.documentElement);
         const gridColor = styles.getPropertyValue('--chart-grid').trim() || 'rgba(255,255,255,0.08)';
         const labelColor = styles.getPropertyValue('--chart-label').trim() || '#949CB0';
+
+        // 0. Weekly Expense Bar Chart (Last 7 Days)
+        const wkCanvas = document.getElementById('weeklyExpenseChart');
+        if (wkCanvas) {
+          const wk = getWeeklyStats();
+          chartWeekly = new Chart(wkCanvas, {
+            type: 'bar',
+            data: {
+              labels: wk.days.map(d => d.label + ' ' + d.dateNum),
+              datasets: [{
+                label: t('expense'),
+                data: wk.days.map(d => d.value),
+                backgroundColor: wk.days.map(d => d.isToday ? '#F5B942' : '#EF4444'),
+                borderRadius: 6,
+                maxBarThickness: 28
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: labelColor, font: { size: 10 } } },
+                y: {
+                  beginAtZero: true,
+                  grid: { color: gridColor },
+                  ticks: {
+                    color: labelColor,
+                    font: { size: 10 },
+                    callback: v => v >= 1000000 ? (v / 1000000).toFixed(1) + 'M' : (v >= 1000 ? Math.round(v / 1000) + 'k' : v)
+                  }
+                }
+              }
+            }
+          });
+        }
 
         // 1. Daily Expense Bar + Average Dashed Line
         const dailyCanvas = document.getElementById('dailyExpenseChart');
@@ -1858,33 +2364,37 @@
         if (doughCanvas) {
           const key = analyticsPeriod === 'this' ? currentMonthKey() : (analyticsPeriod === 'prev' ? prevMonthKey(1) : 'all');
           const catTotals = {};
+          const wkStartDough = (() => {
+            const n = new Date();
+            return new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime() - 6 * 86400000;
+          })();
           state.transactions.forEach(tx => {
-            if (tx.type === 'expense' && (key === 'all' || getMonthKey(tx.date) === key)) {
+            const match = key === 'all' || (key === 'week' ? new Date(tx.date).getTime() >= wkStartDough : getMonthKey(tx.date) === key);
+            if (tx.type === 'expense' && match) {
               catTotals[tx.categoryId] = (catTotals[tx.categoryId] || 0) + (Number(tx.amount) || 0);
             }
           });
           const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
           if (entries.length) {
+            const doughColorMap = buildDistinctColorMap(entries.map(([cid]) => cid));
             chartDoughnut = new Chart(doughCanvas, {
               type: 'doughnut',
               data: {
                 labels: entries.map(([cid]) => catName(cid)),
                 datasets: [{
                   data: entries.map(([, v]) => Math.round(v)),
-                  backgroundColor: entries.map(([cid], i) => {
-                    const cat = state.categories.find(c => c.id === cid);
-                    const fb = ['#F5B942','#EF4444','#10B981','#3B82F6','#8B5CF6','#06B6D4','#EC4899'];
-                    return (cat && cat.color) || fb[i % fb.length];
-                  }),
-                  borderWidth: 0
+                  backgroundColor: entries.map(([cid], i) => doughColorMap[cid] || DISTINCT_PALETTE[i % DISTINCT_PALETTE.length]),
+                  borderWidth: 2,
+                  borderColor: 'transparent',
+                  hoverOffset: 4
                 }]
               },
               options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '64%',
+                cutout: '66%',
                 plugins: {
-                  legend: { position: 'bottom', labels: { color: labelColor, font: { size: 11 }, boxWidth: 10 } }
+                  legend: { position: 'bottom', labels: { color: labelColor, font: { size: 11 }, boxWidth: 10, padding: 12, usePointStyle: true } }
                 }
               }
             });
@@ -1895,6 +2405,29 @@
       // ========================
       // RENDER: PROFILE / MORE
       // ========================
+      function computeMedals() {
+        const totalTx = state.transactions.length;
+        const wkStart = Date.now() - 7 * 86400000;
+        const weekTx = state.transactions.filter(tx => new Date(tx.date).getTime() >= wkStart).length;
+        const mk = currentMonthKey();
+        let mInc = 0, mExp = 0;
+        state.transactions.forEach(tx => {
+          if (getMonthKey(tx.date) === mk) {
+            if (tx.type === 'income') mInc += Number(tx.amount) || 0;
+            if (tx.type === 'expense') mExp += Number(tx.amount) || 0;
+          }
+        });
+        const withinBudget = state.budgetMonthly > 0 && mExp > 0 && mExp <= state.budgetMonthly;
+        return [
+          { icon: '🥉', tier: 'Bronze', title: t('mFirstTitle'), desc: t('mFirstDesc'), unlocked: totalTx >= 1, progress: Math.min(100, totalTx * 100) },
+          { icon: '⚡', tier: 'Hápte', title: t('mWeekTitle'), desc: t('mWeekDesc'), unlocked: weekTx >= 5, progress: Math.min(100, Math.round((weekTx / 5) * 100)) },
+          { icon: '🛡️', tier: 'Ay', title: t('mBudgetTitle'), desc: t('mBudgetDesc'), unlocked: withinBudget, progress: withinBudget ? 100 : (state.budgetMonthly > 0 ? 60 : 0) },
+          { icon: '🥈', tier: 'Silver', title: t('mSaverTitle'), desc: t('mSaverDesc'), unlocked: mInc > 0 && mInc > mExp, progress: mInc > mExp && mInc > 0 ? 100 : (mInc > 0 ? 50 : 0) },
+          { icon: '🥇', tier: 'Gold', title: t('mMonthTitle'), desc: t('mMonthDesc'), unlocked: totalTx >= 30, progress: Math.min(100, Math.round((totalTx / 30) * 100)) },
+          { icon: '💎', tier: 'Platinum', title: t('mYearTitle'), desc: t('mYearDesc'), unlocked: totalTx >= 100, progress: Math.min(100, Math.round((totalTx / 100) * 100)) }
+        ];
+      }
+
       function renderMore() {
         const name = displayUserName();
         const initial = name.charAt(0).toUpperCase();
@@ -1919,11 +2452,13 @@
 
           <!-- 4 Theme Selector right inside Profile -->
           <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">🎨 ${t('themeTitle')}</p>
-          <div class="grid grid-cols-4 gap-2 mb-5">
+          <div class="grid grid-cols-3 gap-2 mb-5">
             ${[
               ['graphite', '#0B0C10', '#F5B942'],
               ['emerald', '#080E0C', '#10B981'],
               ['obsidian', '#070709', '#E11D48'],
+              ['midnight', '#070D19', '#38BDF8'],
+              ['bronze', '#120D09', '#F59E0B'],
               ['light', '#F3F5F9', '#161822']
             ].map(([id, bg, dot]) => {
               const active = state.theme === id;
@@ -1937,6 +2472,35 @@
               `;
             }).join('')}
           </div>
+
+          <!-- Medals & Achievement Cards -->
+          ${(() => {
+            const medals = computeMedals();
+            const got = medals.filter(m => m.unlocked).length;
+            return `
+              <div class="flex items-center justify-between mb-2 px-1">
+                <p class="text-[11px] font-bold tracking-wider uppercase" style="color: var(--text-muted);">🏅 ${t('medalsTitle')}</p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">${got}/${medals.length} ${t('medalsUnlocked')}</span>
+              </div>
+              <div class="flex gap-2 overflow-x-auto no-scrollbar mb-5 pb-1">
+                ${medals.map(m => `
+                  <div class="card p-3 shrink-0 w-32 flex flex-col justify-between border" style="opacity: ${m.unlocked ? '1' : '0.58'}; border-color: ${m.unlocked ? 'var(--accent)' : 'var(--border)'};">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xl">${m.icon}</span>
+                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style="background: var(--surface); color: ${m.unlocked ? 'var(--accent)' : 'var(--text-muted)'};">${m.tier}</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold leading-tight">${escHtml(m.title)}</p>
+                      <p class="text-[9px] mt-0.5 muted-in-card" style="color: var(--text-muted);">${escHtml(m.desc)}</p>
+                      <div class="h-1 rounded-full overflow-hidden mt-2 surface-in-card" style="background: var(--surface);">
+                        <div class="h-full rounded-full" style="width: ${m.progress}%; background: ${m.unlocked ? 'var(--accent)' : 'var(--text-muted)'};"></div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          })()}
 
           <!-- Finance Grid -->
           <p class="text-[11px] font-bold tracking-wider uppercase mb-2 px-1" style="color: var(--text-muted);">💰 ${t('financeSection')}</p>
@@ -1970,6 +2534,16 @@
               <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--accent-soft);">🔁</span>
               <p class="text-sm font-bold">${t('recurringTile')}</p>
               <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${state.recurring.length ? state.recurring.length + ' ta' : t('recurringSub')}</p>
+            </button>
+            <button type="button" data-more="catlimits" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--red-soft);">🚦</span>
+              <p class="text-sm font-bold">${t('catLimitsTile')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${Object.keys(state.categoryLimits || {}).length ? Object.keys(state.categoryLimits).length + ' ta' : t('catLimitsSub')}</p>
+            </button>
+            <button type="button" data-more="backup" class="card p-3.5 text-left active:scale-[0.98] transition-transform">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-base mb-2" style="background: var(--blue-soft);">💾</span>
+              <p class="text-sm font-bold">${t('backupTile')}</p>
+              <p class="text-[11px] truncate muted-in-card" style="color: var(--text-muted);">${t('backupSub')}</p>
             </button>
           </div>
 
@@ -2035,7 +2609,7 @@
           <div class="flex items-center gap-3.5 mb-4">
             <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-2xl text-white" style="background: linear-gradient(135deg, #EF4444, #B91C1C);">E</div>
             <div>
-              <p class="text-lg font-extrabold">Esabat</p>
+              <p class="text-lg font-extrabold">Esapshi</p>
               <p class="text-xs muted-in-card" style="color: var(--text-muted);">@esabattbot · ${t('aboutVersion')}: <b>${APP_VERSION}</b></p>
             </div>
           </div>
@@ -2435,6 +3009,138 @@
         }
       }
 
+      function openTemplatesModal() {
+        const expCats = state.categories.filter(c => c.type === 'expense');
+        openModal(`
+          <h3 class="text-lg font-bold mb-3">⚡ ${t('quickTemplates')}</h3>
+          <div class="space-y-2 max-h-48 overflow-y-auto mb-3">
+            ${(state.templates || []).length ? (state.templates || []).map(tpl => {
+              const cat = state.categories.find(c => c.id === tpl.categoryId) || { emoji: '⚡' };
+              return `
+                <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background: var(--surface); border-color: var(--border);">
+                  <span class="text-xs font-semibold">${cat.emoji} ${escHtml(tpl.name)} · <b>${fmtNum(tpl.amount)} UZS</b></span>
+                  <button type="button" data-deltpl="${tpl.id}" class="text-xs font-bold px-2 py-1 rounded-lg" style="color: var(--red);">✕</button>
+                </div>
+              `;
+            }).join('') : `<p class="text-xs text-center py-2" style="color: var(--text-muted);">${t('noOpsTitle')}</p>`}
+          </div>
+          <div class="space-y-2 pt-2 border-t" style="border-color: var(--border);">
+            <input id="tplNameIn" type="text" placeholder="${t('tplNamePlaceholder')}" class="w-full rounded-xl px-3.5 py-2.5 text-sm outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
+            <input id="tplAmtIn" type="number" inputmode="numeric" placeholder="${t('tplAmountPlaceholder')}" class="w-full rounded-xl px-3.5 py-2.5 text-sm outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
+            <select id="tplCatIn" class="w-full rounded-xl px-3.5 py-2.5 text-sm outline-none border" style="background: var(--surface); border-color: var(--border); color: var(--text);">
+              ${expCats.map(c => `<option value="${c.id}">${c.emoji} ${escHtml(catName(c.id))}</option>`).join('')}
+            </select>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="tplCloseBtn" type="button" class="surface-btn py-2.5 rounded-xl text-sm font-semibold">${t('cancel')}</button>
+              <button id="tplSaveBtn" type="button" class="py-2.5 rounded-xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveBtn')}</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('tplCloseBtn').onclick = closeModal;
+        document.querySelectorAll('[data-deltpl]').forEach(b => {
+          b.onclick = () => {
+            state.templates = (state.templates || []).filter(x => x.id !== b.dataset.deltpl);
+            saveState();
+            showToast(t('templateDeleted'));
+            openTemplatesModal();
+            renderAll();
+          };
+        });
+        document.getElementById('tplSaveBtn').onclick = () => {
+          const name = (document.getElementById('tplNameIn').value || '').trim();
+          const amount = Number(document.getElementById('tplAmtIn').value) || 0;
+          const categoryId = document.getElementById('tplCatIn').value || 'food';
+          if (!name || amount <= 0) return;
+          if (!Array.isArray(state.templates)) state.templates = [];
+          state.templates.push({ id: 'tpl_' + Date.now(), name, amount, categoryId, type: 'expense', accountId: addDraft.accountId });
+          saveState();
+          haptic('success');
+          showToast('✅ ' + t('templateSaved'));
+          closeModal();
+          renderAll();
+        };
+      }
+
+      function openCatLimitsModal() {
+        const expCats = state.categories.filter(c => c.type === 'expense');
+        openModal(`
+          <h3 class="text-lg font-bold mb-3">🚦 ${t('catLimitsTile')}</h3>
+          <div class="space-y-2.5 max-h-72 overflow-y-auto mb-3 pr-1">
+            ${expCats.map(c => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border" style="background: var(--surface); border-color: var(--border);">
+                <span class="text-xs font-semibold truncate">${c.emoji} ${escHtml(catName(c.id))}</span>
+                <input type="number" inputmode="numeric" data-limcat="${c.id}" value="${(state.categoryLimits || {})[c.id] || ''}" placeholder="${t('noLimit')}" class="w-28 rounded-lg px-2.5 py-1.5 text-xs text-right outline-none border" style="background: var(--bg-elevated); border-color: var(--border); color: var(--text);" />
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="limCancelBtn" type="button" class="surface-btn py-2.5 rounded-xl text-sm font-semibold">${t('cancel')}</button>
+            <button id="limSaveBtn" type="button" class="py-2.5 rounded-xl text-sm font-bold" style="background: var(--accent); color: var(--accent-text);">${t('saveLimit')}</button>
+          </div>
+        `);
+        document.getElementById('limCancelBtn').onclick = closeModal;
+        document.getElementById('limSaveBtn').onclick = () => {
+          const next = {};
+          document.querySelectorAll('[data-limcat]').forEach(inp => {
+            const v = Number(inp.value) || 0;
+            if (v > 0) next[inp.dataset.limcat] = v;
+          });
+          state.categoryLimits = next;
+          saveState();
+          haptic('success');
+          closeModal();
+          renderAll();
+        };
+      }
+
+      function openBackupModal() {
+        openModal(`
+          <h3 class="text-lg font-bold mb-2">💾 ${t('backupTile')}</h3>
+          <p class="text-xs mb-4" style="color: var(--text-muted);">${t('backupSub')}</p>
+          <button id="bkDownloadBtn" type="button" class="w-full py-3 rounded-xl text-sm font-bold mb-2.5" style="background: var(--accent); color: var(--accent-text);">⬇ ${t('backupSave')}</button>
+          <label class="surface-btn w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center cursor-pointer mb-2.5">
+            ⬆ ${t('backupRestore')}
+            <input id="bkFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="bkCloseBtn" type="button" class="surface-btn w-full py-2.5 rounded-xl text-sm font-semibold">${t('cancel')}</button>
+        `);
+        document.getElementById('bkCloseBtn').onclick = closeModal;
+        document.getElementById('bkDownloadBtn').onclick = () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'esapshi-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          haptic('success');
+        };
+        document.getElementById('bkFileInput').onchange = (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.transactions)) throw new Error('bad');
+              state = Object.assign(defaultState(), parsed);
+              saveState();
+              applyTheme();
+              applyLangUI();
+              haptic('success');
+              showToast('✅ ' + t('backupRestored'));
+              closeModal();
+              renderAll();
+            } catch (err) {
+              showToast('⚠️ ' + t('backupInvalid'));
+            }
+          };
+          reader.readAsText(file);
+        };
+      }
+
       function openNewCatModal() {
         openModal(`
           <h3 class="text-lg font-bold mb-3">➕ ${t('newCat')}</h3>
@@ -2453,7 +3159,7 @@
           const name = document.getElementById('newCatName').value.trim();
           if (!name) return;
           const id = 'c_' + Date.now();
-          state.categories.push({ id, type: addDraft.type, emoji, name, builtin: false, color: '#F5B942' });
+          state.categories.push({ id, type: addDraft.type, emoji, name, builtin: false, color: pickUnusedCatColor() });
           addDraft.categoryId = id;
           saveState(); closeModal(); renderAll();
         };
@@ -2579,6 +3285,32 @@
             btn.onclick = () => { haptic(); addDraft.categoryId = btn.dataset.cat; renderAll(); };
           });
           document.getElementById('addNewCatBtn').onclick = openNewCatModal;
+          const addTplBtn = document.getElementById('addTplBtn');
+          if (addTplBtn) addTplBtn.onclick = openTemplatesModal;
+          document.querySelectorAll('.tpl-chip').forEach(btn => {
+            btn.onclick = () => {
+              const tpl = (state.templates || []).find(x => x.id === btn.dataset.tplid);
+              if (!tpl) return;
+              const acc = state.accounts.find(a => a.id === (tpl.accountId || addDraft.accountId)) || state.accounts[0];
+              const tx = {
+                id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                type: tpl.type || 'expense',
+                amount: Number(tpl.amount) || 0,
+                accountId: acc.id,
+                categoryId: tpl.categoryId || 'food',
+                note: tpl.name || '',
+                date: new Date().toISOString()
+              };
+              if (tx.amount <= 0) return;
+              if (tx.type === 'expense') acc.balance -= tx.amount;
+              else acc.balance += tx.amount;
+              state.transactions.unshift(tx);
+              saveState();
+              haptic('success');
+              showToast('✅ ' + t('templateApplied') + ': ' + tx.note);
+              renderAll();
+            };
+          });
           document.getElementById('manageCatsBtn').onclick = openManageCatsModal;
 
           const cancelEdit = document.getElementById('cancelEditBtn');
@@ -2645,6 +3377,8 @@
               else if (m === 'debts') openDebtsModal();
               else if (m === 'goals') openGoalsModal();
               else if (m === 'recurring') openRecurringModal();
+              else if (m === 'catlimits') openCatLimitsModal();
+              else if (m === 'backup') openBackupModal();
               else if (m === 'invite') copyBotLink();
               else if (m === 'clear') openClearModal();
               else if (m === 'about') openAboutModal();
@@ -2693,6 +3427,7 @@
       }
 
       renderAll();
+      pullFromCloudIfNewer();
       initSplash();
     })();
   </script>

@@ -1,6 +1,7 @@
 import asyncio
 import html
 import os
+from aiohttp import web
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
 from aiogram.types import (
@@ -12,8 +13,11 @@ from aiogram.types import (
 )
 
 # Tokenni Render / server "Environment Variables" bo'limidan oladi (kodga yozmang!)
-BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 MINI_APP_URL = "https://kannazarovkamil27-hub.github.io/esabat/"
+
+if not BOT_TOKEN:
+    raise ValueError("BOT_TOKEN environment variable topilmadi!")
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
@@ -72,11 +76,30 @@ async def on_startup() -> None:
     )
 
 
+async def handle_health(_request: web.Request) -> web.Response:
+    return web.Response(text="Esabat bot is running!")
+
+
+async def start_health_server() -> web.AppRunner:
+    # Render Free Web Service ochiq PORT talab qiladi
+    app = web.Application()
+    app.router.add_get("/", handle_health)
+    app.router.add_get("/health", handle_health)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.getenv("PORT", "10000"))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+    return runner
+
+
 async def main() -> None:
-    if not BOT_TOKEN:
-        raise ValueError("BOT_TOKEN environment variable topilmadi!")
-    await on_startup()
-    await dp.start_polling(bot)
+    runner = await start_health_server()
+    try:
+        await on_startup()
+        await dp.start_polling(bot)
+    finally:
+        await runner.cleanup()
 
 
 if __name__ == "__main__":
